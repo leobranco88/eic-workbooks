@@ -106,7 +106,7 @@ ROOTS.forEach(root => {
 const htmlFiles = allFiles.filter(f => f.rel.endsWith('.html') && path.basename(f.rel) !== 'hub.html');
 const pdfSet = new Set(allFiles.filter(f => f.rel.endsWith('.pdf')).map(f => f.root.site + '::' + f.rel));
 
-// Data de entrada de cada arquivo = o commit mais recente que o ADICIONOU (git).
+// Data de entrada de cada arquivo = o commit mais antigo que o ADICIONOU (git).
 // Arquivo ainda não commitado: data de criação no disco.
 function datasGit() {
   const mapa = {};
@@ -116,7 +116,7 @@ function datasGit() {
     let data = null;
     out.split('\n').forEach(l => {
       if (l.startsWith('@@')) data = l.slice(2).trim();
-      else if (l.trim() && data && !mapa[l.trim()]) mapa[l.trim()] = data;   // log vem do mais novo para o mais velho
+      else if (l.trim() && data) mapa[l.trim()] = data;   // log vem do mais novo para o mais velho: a última escrita é a adição mais antiga (arquivos restaurados mantêm a data original)
     });
   } catch (e) { console.log('- git indisponivel, usando a data dos arquivos'); }
   return mapa;
