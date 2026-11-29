@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales in Action · Should, Supposed To &amp; Must Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A1628;--paper:#F5F2ED;--teal:#1E5FAE;--teal-lt:#3B7FD9;--orange:#E8621A;
+  --hi:#FFE89C;--mid:#6B7280;--surface:#EAE7E1;--border:#D9D5CF;--dark:#071020;
+  --coral:#E63946;--coral-bg:rgba(230,57,70,.08);
+  --green:#065F46;--green-bg:#ECFDF5;
+  --should:#1E5FAE;--plan:#B5652E;--must:#C0392B;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--paper);color:var(--ink)}
+.pw{max-width:760px;margin:0 auto;padding:0 56px}
+@media(max-width:720px){.pw{padding:0 22px}}
+
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--dark);
+  display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:56px}
+.hdr-title{font-size:13.5px;font-weight:900;color:#fff;letter-spacing:.01em}
+.hdr-nav{display:flex;gap:18px;align-items:center}
+.hdr-nav a{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.55);text-decoration:none;letter-spacing:.02em}
+.hdr-nav a:hover{color:#fff}
+.hdr-nav a.pill{background:rgba(255,255,255,.1);padding:5px 12px;border-radius:14px;color:#fff}
+.hdr-nav a.current{color:var(--teal-lt)}
+@media(max-width:640px){.hdr{padding:0 18px}.hdr-nav{gap:12px}.hdr-nav a{font-size:10.5px}}
+
+.main{padding-top:100px;padding-bottom:80px}
+
+.intro-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--must)}
+.intro-title{font-size:30px;font-weight:900;line-height:1.15;margin-top:8px}
+.intro-sub{font-size:14.5px;color:var(--mid);line-height:1.6;margin-top:12px;max-width:620px}
+
+.rule-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:28px}
+@media(max-width:640px){.rule-grid{grid-template-columns:1fr}}
+.rule-card{border-radius:16px;padding:18px}
+.rule-card.should{background:var(--should);color:#fff}
+.rule-card.plan{background:var(--plan);color:#fff}
+.rule-card.must{background:var(--must);color:#fff}
+.rule-label{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.rule-name{font-size:17px;font-weight:900;margin-top:3px}
+.rule-def{font-size:11.5px;line-height:1.5;margin-top:8px;opacity:.95}
+
+.ask-box{margin-top:16px;background:var(--hi);border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.ask-box b{font-weight:800}
+
+.tip-box{margin-top:10px;background:#fff;border:1.5px dashed var(--plan);border-radius:12px;padding:14px 16px}
+.tip-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--plan);margin-bottom:5px}
+.tip-text{font-size:12.5px;line-height:1.6;color:var(--ink)}
+.tip-text code{background:var(--surface);padding:1px 6px;border-radius:5px;font-family:inherit;font-weight:700}
+
+.compare-hd{margin-top:38px;margin-bottom:14px}
+.compare-title{font-size:19px;font-weight:900}
+.compare-sub{font-size:12px;color:var(--mid);margin-top:1px}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{background:#fff;border:1.5px solid var(--border);border-left:5px solid var(--plan);border-radius:14px;padding:18px 20px}
+.compare-card.past{background:rgba(181,101,46,.05)}
+.compare-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--plan)}
+.compare-phrase{font-size:19px;font-weight:900;margin-top:4px;color:var(--ink)}
+.compare-pt{font-size:12.5px;font-weight:700;color:var(--mid);margin-top:2px}
+.compare-def{font-size:12.5px;line-height:1.55;margin-top:10px;color:var(--ink)}
+.compare-def b{font-weight:800}
+.compare-ex{margin-top:12px;background:var(--surface);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.compare-ex span{display:block;margin-top:4px;color:var(--mid);font-size:12px}
+.compare-signal{margin-top:14px;background:var(--dark);color:#fff;border-radius:12px;padding:14px 16px}
+.compare-signal-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--plan);margin-bottom:5px}
+.compare-signal-text{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.92)}
+.compare-signal-text b{color:#fff}
+
+.solved-hd{margin-top:44px;margin-bottom:16px}
+.solved-title{font-size:19px;font-weight:900}
+.solved-sub{font-size:12px;color:var(--mid);margin-top:1px}
+.solved-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.solved-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 10px;border-radius:12px;margin-bottom:10px}
+.solved-context{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:12px}
+.solved-clue{background:var(--hi);padding:1px 4px;border-radius:3px;font-weight:800}
+.solved-answer{font-size:15.5px;font-weight:700;color:var(--ink);background:var(--surface);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.solved-answer b{color:var(--plan)}
+.solved-answer.must b{color:var(--must)}
+.solved-why{font-size:12px;line-height:1.55;color:var(--mid)}
+.solved-why b{color:var(--ink)}
+
+.section-hd{margin-top:44px;margin-bottom:16px;display:flex;align-items:baseline;gap:10px}
+.section-title{font-size:19px;font-weight:900}
+.section-sub{font-size:12px;color:var(--mid);margin-top:1px}
+
+.ex-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.ex-context{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:14px}
+.ex-context b{font-weight:800}
+.ex-sentence{font-size:15.5px;line-height:1.9;font-weight:600;color:var(--ink)}
+.blank-sel{appearance:none;background:var(--surface);border:1.5px solid var(--border);border-radius:7px;
+  padding:3px 26px 3px 9px;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%230A1628'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;margin:0 2px}
+.blank-sel:focus{outline:2px solid var(--teal-lt)}
+.blank-sel.correct{background-color:var(--green-bg);border-color:var(--green);color:var(--green)}
+.blank-sel.wrong{background-color:var(--coral-bg);border-color:var(--coral);color:var(--coral)}
+.ex-actions{margin-top:16px;display:flex;gap:10px;align-items:center}
+.btn{border:none;border-radius:9px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.btn-check{background:var(--ink);color:#fff}
+.btn-check:hover{background:#000}
+.btn-reset{background:#fff;color:var(--ink);border:1.5px solid var(--border);display:none}
+.btn-reset.show{display:inline-block}
+.btn-reset:hover{border-color:var(--ink)}
+.ex-feedback{font-size:12px;font-weight:700;display:none}
+.ex-feedback.show{display:block}
+.ex-feedback.good{color:var(--green)}
+.ex-feedback.bad{color:var(--coral)}
+
+.talk-card{margin-top:44px;background:rgba(30,95,174,.06);border:1px solid rgba(30,95,174,.22);border-radius:16px;padding:20px 22px}
+.talk-title{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.talk-q{font-size:12.5px;line-height:1.6;color:var(--ink);padding:7px 0 7px 15px;position:relative}
+.talk-q::before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.talk-q:first-of-type{padding-top:0}
+.talk-q:first-of-type::before{top:7px}
+
+footer{text-align:center;font-size:11px;color:var(--mid);padding:30px 0 10px}
+
+.tt{border-bottom:1.5px dotted var(--teal);cursor:help}
+#gl-tip{display:none;position:fixed;z-index:9999;background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;
+  max-width:230px;font-size:12px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid var(--border)}
+#gl-tip-pt{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-title">Sales in Action · Grammar Lab</div>
+</header>
+
+<div class="main">
+<div class="pw">
+
+  <div class="intro-eyebrow">Grammar Lab · Should, Supposed To &amp; Must</div>
+  <h1 class="intro-title">Sua opinião, o combinado, ou a regra sem exceção?</h1>
+  <p class="intro-sub">Na Coatex, quase todo mundo usa "should" pra tudo. Mas Diego, Fernando e Beatriz não estão sempre dizendo a mesma coisa: às vezes é opinião pessoal, às vezes é o que a proposta já previa, às vezes é uma regra de aprovação sem margem pra negociar. Em inglês, essa diferença muda a palavra. Aqui você pratica com a proposta da Prisma Coatings, os prazos de entrega e os limites de desconto do Fernando.</p>
+
+  <div class="rule-grid">
+    <div class="rule-card should">
+      <div class="rule-label">Sua opinião</div>
+      <div class="rule-name">should</div>
+      <p class="rule-def">O que você pessoalmente acha certo. Ninguém combinou isso, é só o seu ponto de vista.</p>
+    </div>
+    <div class="rule-card plan">
+      <div class="rule-label">O combinado, o plano</div>
+      <div class="rule-name">be supposed to</div>
+      <p class="rule-def">O que foi arranjado, esperado, ou está escrito numa proposta. Não é sua opinião, é o acordo.</p>
+    </div>
+    <div class="rule-card must">
+      <div class="rule-label">Obrigação, sem escolha</div>
+      <div class="rule-name">must</div>
+      <p class="rule-def">Uma exigência forte: regra de compliance, limite de aprovação, algo não negociável. Não tem flexibilidade.</p>
+    </div>
+  </div>
+
+  <div class="ask-box"><b>A pergunta que resolve a dúvida:</b> isso é o que eu acho certo (should), isso é o que foi combinado ou está na proposta (be supposed to), ou isso é uma regra sem exceção (must)? Escolha a palavra pela função, não pela tradução de "deveria".</div>
+
+  <div class="tip-box">
+    <div class="tip-label">A armadilha do falante de português</div>
+    <div class="tip-text">Em português você diz "era pra eu ligar". O instinto é traduzir como "it was to call", mas isso está errado. A forma correta é <code>"I was supposed to call."</code> "Supposed to" no passado marca exatamente esse sentido de "era pra, mas..." e no negativo, <code>"I wasn't supposed to..."</code> quer dizer que algo aconteceu quando não deveria.</div>
+  </div>
+
+  <div class="compare-hd">
+    <div class="compare-title">Presente ou passado: o significado muda</div>
+    <div class="compare-sub">A tradução em português parece igual, mas em inglês uma forma descreve a regra e a outra quase sempre implica que algo deu errado</div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card present">
+      <div class="compare-label">Presente · a regra vale agora</div>
+      <div class="compare-phrase">It's supposed to...</div>
+      <div class="compare-pt">= "É pra..." / "O previsto é..."</div>
+      <p class="compare-def">Descreve o que está combinado, arranjado ou esperado <b>agora</b>, e continua valendo dessa forma. Sozinho, não diz se deu certo ou errado, só descreve a regra atual.</p>
+      <div class="compare-ex">"The proposal <b>is supposed to</b> include installation support."<span>= A proposta é pra incluir suporte na instalação. Essa é a regra em vigor, sem contraste implícito.</span></div>
+    </div>
+    <div class="compare-card past">
+      <div class="compare-label">Passado · quase sempre um contraste</div>
+      <div class="compare-phrase">It was supposed to...</div>
+      <div class="compare-pt">= "Era pra..." / "O previsto era..."</div>
+      <p class="compare-def">Descreve o que estava combinado <b>antes</b>, num momento específico do passado. Na prática, quase sempre vem acompanhado de um "mas", porque a frase inteira só faz sentido se algo não saiu como devia.</p>
+      <div class="compare-ex">"The samples <b>were supposed to</b> arrive before the demo."<span>= As amostras eram pra chegar antes da demonstração. A frase já sugere que elas não chegaram a tempo.</span></div>
+    </div>
+  </div>
+
+  <div class="compare-signal">
+    <div class="compare-signal-label">O sinal mais forte pra você reconhecer qual usar</div>
+    <div class="compare-signal-text">Se a frase está descrevendo <b>a regra, a proposta, o que continua valendo hoje</b>, use o presente: <b>is/are supposed to</b>. Se a frase está contando <b>o que era esperado num momento específico que já passou</b>, quase sempre com um resultado diferente do combinado, use o passado: <b>was/were supposed to</b>. Repare que o verbo muda (is → was), mas "supposed to" fica igual nas duas formas.</div>
+  </div>
+
+  <div class="solved-hd">
+    <div class="solved-title">Dois exemplos resolvidos</div>
+    <div class="solved-sub">Veja o raciocínio completo antes de tentar sozinho</div>
+  </div>
+
+  <div class="solved-card">
+    <span class="solved-tag">O combinado</span>
+    <p class="solved-context">Patricia checks the payment terms document. It <span class="solved-clue">specifies</span> net 30 days, that's what Coatex and Prisma Coatings agreed to <span class="solved-clue">in writing</span>.</p>
+    <div class="solved-answer">"The payment terms <b>are supposed to</b> be net 30, that's what the contract says."</div>
+    <p class="solved-why"><b>Por quê "are supposed to":</b> a pista é <span class="solved-clue">specifies</span> e "in writing". Não é opinião da Patricia, é o que foi arranjado formalmente entre as duas empresas. Isso é sempre "be supposed to", nunca "should".</p>
+  </div>
+
+  <div class="solved-card">
+    <span class="solved-tag">Obrigação sem escolha</span>
+    <p class="solved-context">Tiago explains a compliance rule that applies to every contract Coatex signs, <span class="solved-clue">no exceptions, company-wide policy</span>.</p>
+    <div class="solved-answer must">"Every contract <b>must</b> include the standard liability clause, no exceptions."</div>
+    <p class="solved-why"><b>Por quê "must":</b> a pista é <span class="solved-clue">no exceptions, company-wide policy</span>. Isso não é combinado nem opinião, é uma exigência legal que ninguém pode contornar. Regra sem flexibilidade pede "must".</p>
+  </div>
+
+  <div class="section-hd">
+    <div><div class="section-title">Now You Try</div><div class="section-sub">The three types are mixed here on purpose. Read each sentence before choosing, the section title will not tell you the answer.</div></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Diego is giving his personal opinion to Fernando, not stating a rule or a fact from the proposal.</p>
+    <p class="ex-sentence">
+      "In my opinion, Prisma Coatings
+      <select class="blank-sel" data-correct="should">
+        <option value="">___</option>
+        <option value="is supposed to">is supposed to</option>
+        <option value="must">must</option>
+        <option value="should">should</option>
+      </select>
+      consider the extended warranty package, but that's just my view."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Diego is following a company-wide safety rule that applies to absolutely everyone visiting the plant, with no exceptions.</p>
+    <p class="ex-sentence">
+      "Anyone entering the production floor
+      <select class="blank-sel" data-correct="must">
+        <option value="">___</option>
+        <option value="should">should</option>
+        <option value="must">must</option>
+        <option value="is supposed to">is supposed to</option>
+      </select>
+      wear safety goggles, no exceptions."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Diego is stating what the signed agreement, in writing, actually requires.</p>
+    <p class="ex-sentence">
+      "According to the agreement, Coatex
+      <select class="blank-sel" data-correct="is supposed to">
+        <option value="">___</option>
+        <option value="is supposed to">is supposed to</option>
+        <option value="should">should</option>
+        <option value="must">must</option>
+      </select>
+      deliver within six weeks of the purchase order."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Tiago is stating a legal obligation written into the compliance policy, something non-negotiable.</p>
+    <p class="ex-sentence">
+      "By law, the distributor
+      <select class="blank-sel" data-correct="must">
+        <option value="">___</option>
+        <option value="should">should</option>
+        <option value="must">must</option>
+        <option value="is supposed to">is supposed to</option>
+      </select>
+      report any <span class="tt" data-tip="safetyincident">safety incident</span> within twenty-four hours."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Beatriz is giving Diego her personal recommendation, based on experience, not a written policy.</p>
+    <p class="ex-sentence">
+      "Honestly, I think you
+      <select class="blank-sel" data-correct="should">
+        <option value="">___</option>
+        <option value="is supposed to">is supposed to</option>
+        <option value="must">must</option>
+        <option value="should">should</option>
+      </select>
+      ask for a shorter <span class="tt" data-tip="turnaround">turnaround time</span> in the next proposal."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Fernando explains what was planned for the shipment, but it didn't happen the way it was arranged.</p>
+    <p class="ex-sentence">
+      "The samples
+      <select class="blank-sel" data-correct="were supposed to">
+        <option value="">___</option>
+        <option value="should">should</option>
+        <option value="were supposed to">were supposed to</option>
+        <option value="must have">must have</option>
+      </select>
+      arrive before the demo, but the shipment <span class="tt" data-tip="pushedto">got pushed to</span> Thursday instead."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Diego is sharing his own personal view on how the negotiation should go, not something anyone agreed to.</p>
+    <p class="ex-sentence">
+      "If you ask me, we
+      <select class="blank-sel" data-correct="should">
+        <option value="">___</option>
+        <option value="should">should</option>
+        <option value="must">must</option>
+        <option value="are supposed to">are supposed to</option>
+      </select>
+      <span class="tt" data-tip="pushbackon">push back on</span> that <span class="tt" data-tip="clause">clause</span> before signing anything."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Renata is stating a strict quality requirement, not a preference or an arrangement.</p>
+    <p class="ex-sentence">
+      "Every shipment
+      <select class="blank-sel" data-correct="must">
+        <option value="">___</option>
+        <option value="should">should</option>
+        <option value="must">must</option>
+        <option value="is supposed to">is supposed to</option>
+      </select>
+      pass inspection before it can be released, Prisma has <span class="tt" data-tip="zerotolerance">zero tolerance</span> for <span class="tt" data-tip="shortcuts">shortcuts</span>."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Beatriz is describing exactly what the onboarding plan, as written, arranges for the client.</p>
+    <p class="ex-sentence">
+      "The onboarding plan
+      <select class="blank-sel" data-correct="is supposed to">
+        <option value="">___</option>
+        <option value="should">should</option>
+        <option value="must">must</option>
+        <option value="is supposed to">is supposed to</option>
+      </select>
+      include a full training session after installation."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Fernando is sharing his opinion with Diego about how the account list could work better, not describing a rule.</p>
+    <p class="ex-sentence">
+      "In my view, the reps
+      <select class="blank-sel" data-correct="should">
+        <option value="">___</option>
+        <option value="are supposed to">are supposed to</option>
+        <option value="must">must</option>
+        <option value="should">should</option>
+      </select>
+      <span class="tt" data-tip="rotateaccounts">rotate accounts</span> more often, it would help with <span class="tt" data-tip="burnout">burnout</span>."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Patricia points out that, according to the terms, the invoice was supposed to arrive earlier, but it didn't.</p>
+    <p class="ex-sentence">
+      "Legally speaking, that invoice
+      <select class="blank-sel" data-correct="was supposed to">
+        <option value="">___</option>
+        <option value="must have">must have</option>
+        <option value="was supposed to">was supposed to</option>
+        <option value="should">should</option>
+      </select>
+      be sent within five business days, and it wasn't."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+
+  <div class="ex-card">
+    <p class="ex-context">Fernando is explaining a strict rule about who can approve a discount above his limit, no exceptions allowed.</p>
+    <p class="ex-sentence">
+      "Only <span class="tt" data-tip="authorized">authorized</span> directors
+      <select class="blank-sel" data-correct="must">
+        <option value="">___</option>
+        <option value="must">must</option>
+        <option value="are supposed to">are supposed to</option>
+        <option value="should">should</option>
+      </select>
+      approve discounts above ten percent, that's a hard rule, not a suggestion."
+    </p>
+    <div class="ex-actions"><button class="btn btn-check" onclick="checkEx(this)">Check</button><button class="btn btn-reset" onclick="resetEx(this)">Tentar de novo</button><span class="ex-feedback"></span></div>
+  </div>
+  <div class="talk-card">
+    <div class="talk-title">Talk About It</div>
+    <div class="talk-q">Think of a real rule at your job. Is it a "should", a "supposed to", or a "must"? What happens if someone breaks it?</div>
+    <div class="talk-q">Rewrite one exercise above using your own company instead of Coatex. Does the sentence still make sense?</div>
+    <div class="talk-q">In Portuguese, "deveria" can cover all three meanings. Why does English force you to choose?</div>
+  </div>
+
+</div>
+</div>
+
+<footer>Sales in Action · Should, Supposed To &amp; Must Practice</footer>
+
+<div id="gl-tip"><div id="gl-tip-pt"></div><div id="gl-tip-def"></div></div>
+
+<script>
+function checkEx(btn){
+  var card = btn.closest('.ex-card');
+  var selects = card.querySelectorAll('.blank-sel');
+  var allCorrect = true;
+  selects.forEach(function(s){
+    s.classList.remove('correct','wrong');
+    if (s.value === '') { allCorrect = false; return; }
+    if (s.value === s.getAttribute('data-correct')) {
+      s.classList.add('correct');
+    } else {
+      s.classList.add('wrong');
+      allCorrect = false;
+    }
+  });
+  var fb = card.querySelector('.ex-feedback');
+  var resetBtn = card.querySelector('.btn-reset');
+  fb.classList.add('show');
+  if (allCorrect) {
+    fb.textContent = 'Correct!';
+    fb.className = 'ex-feedback show good';
+    resetBtn.classList.remove('show');
+  } else {
+    fb.textContent = 'Not quite yet. Pense: isso é opinião, combinado, ou obrigação sem exceção?';
+    fb.className = 'ex-feedback show bad';
+    resetBtn.classList.add('show');
+  }
+}
+function resetEx(btn){
+  var card = btn.closest('.ex-card');
+  card.querySelectorAll('.blank-sel').forEach(function(s){
+    s.value = '';
+    s.classList.remove('correct','wrong');
+  });
+  var fb = card.querySelector('.ex-feedback');
+  fb.classList.remove('show');
+  fb.textContent = '';
+  btn.classList.remove('show');
+}
+document.querySelectorAll('.blank-sel').forEach(function(s){
+  s.addEventListener('change', function(){ s.classList.remove('correct','wrong'); });
+});
+
+(function() {
+  var TIPS = {
+    "turnaround": {pt: "prazo de entrega/resposta", def: "The amount of time it takes to complete and return something."},
+    "pushbackon": {pt: "resistir a, contestar", def: "To resist or argue against a plan, decision, or idea."},
+    "clause": {pt: "cláusula", def: "A specific section or condition within a legal document or contract."},
+    "rotateaccounts": {pt: "alternar carteiras de clientes", def: "To regularly change which clients or accounts each rep is responsible for."},
+    "burnout": {pt: "esgotamento profissional", def: "Extreme exhaustion caused by prolonged work stress."},
+    "pushedto": {pt: "adiado, remarcado para", def: "Rescheduled to happen at a later time or date."},
+    "safetyincident": {pt: "incidente de segurança", def: "An unplanned event that causes, or could have caused, injury, damage, or harm."},
+    "zerotolerance": {pt: "tolerância zero", def: "A strict policy that allows no exceptions or excuses."},
+    "shortcuts": {pt: "atalhos (formas mais rápidas, e arriscadas)", def: "A quicker way of doing something, often by skipping steps that should not be skipped."},
+    "authorized": {pt: "autorizado", def: "Officially permitted or given the right to do something."}
+  };
+
+  function initTooltip() {
+    var tip = document.getElementById("gl-tip");
+    var tipPt = document.getElementById("gl-tip-pt");
+    var tipDef = document.getElementById("gl-tip-def");
+    if (!tip) return;
+    document.querySelectorAll(".tt").forEach(function(el) {
+      var key = el.dataset.tip;
+      var data = TIPS[key];
+      if (!data) return;
+      el.addEventListener("mouseenter", function(e) {
+        tipPt.textContent = data.pt;
+        tipDef.textContent = data.def;
+        tip.style.display = "block";
+        moveTip(e);
+      });
+      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mouseleave", function() { tip.style.display = "none"; });
+      el.addEventListener("click", function(e) {
+        e.preventDefault();
+        if (tip.style.display === "block") { tip.style.display = "none"; return; }
+        tipPt.textContent = data.pt;
+        tipDef.textContent = data.def;
+        tip.style.display = "block";
+        moveTip(e);
+      });
+    });
+    function moveTip(e) {
+      var x = Math.max(8, Math.min(e.clientX - 115, window.innerWidth - 240));
+      tip.style.left = x + "px";
+      tip.style.top = (e.clientY - tip.offsetHeight - 16) + "px";
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTooltip);
+  } else {
+    initTooltip();
+  }
+})();
+
+setTimeout(function(){
+  if (window.Companion) {
+    Companion.show({
+      id: "grammar-tip-1",
+      force: true,
+      type: "tip",
+      messages: {
+        strategist: "Before you answer, ask: is this an obligation, or just an expectation? That is the whole difference.",
+        closer: "Should, supposed to, must. Learn the difference once and you will never mix them up again.",
+        mentor: "This grammar point comes back in the Checking In stage. Practice it now so it is automatic later.",
+        analyst: "Three modal verbs, three levels of obligation. Get the pattern right and the rest is memorization."
+      }
+    });
+  }
+}, 1200);
+</script>
+
+<script src="companion.js"></script>
+</body>
+</html>

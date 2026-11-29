@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Paper Trail · Strategic HR · EIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#2A2E38;--ink:#31353F;--paper:#F5F2ED;
+  --pink:#3949AB;--pink-lt:#5C6BC0;--pink-dim:rgba(57,73,171,.16);--amber:#C99A3E;--amber-lt:#E0B563;
+  --mid:#8B93A1;--line:rgba(255,255,255,.09);
+  --surface:rgba(255,255,255,.045);--surface-2:rgba(255,255,255,.08);
+  --paper-line:#D9D2C4;--paper-ink:#2A2318;--paper-mid:#6B6152;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--dark);color:#fff;-webkit-font-smoothing:antialiased}
+
+/* ── HEADER ── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--dark);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:56px}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.hdr-mark{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--pink-lt);display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:var(--pink-lt);flex-shrink:0}
+.hdr-meta{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.hdr-right{display:flex;align-items:center;gap:20px}
+.hdr-link{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none}
+.hdr-link:hover{color:#fff}
+.hdr-badge{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);background:var(--pink-lt);padding:3px 12px;border-radius:20px}
+@media(max-width:720px){.hdr{padding:0 16px}.hdr-meta{display:none}}
+
+.page{padding-top:56px}
+
+/* MODULE NAV */
+.module-nav{background:var(--ink);border-bottom:1px solid var(--line);padding:12px 0;overflow-x:auto}
+.module-nav-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;gap:8px;flex-wrap:nowrap}
+.module-nav-item{font-size:11px;font-weight:700;letter-spacing:.03em;color:rgba(255,255,255,.5);text-decoration:none;
+  padding:7px 14px;border-radius:20px;border:1px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;flex-shrink:0}
+.module-nav-item:hover{color:#fff;border-color:var(--line)}
+.module-nav-item.active{color:var(--dark);background:var(--pink-lt);font-weight:800}
+@media(max-width:720px){.module-nav-inner{padding:0 20px}}
+
+/* ── HERO ── */
+.hero{position:relative;background:var(--dark);padding:90px 0 64px;overflow:hidden;
+  min-height:420px;display:flex;align-items:flex-end}
+.hero-photo-bg{position:absolute;inset:0;z-index:0}
+.hero-photo-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-photo-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--dark) 0%,var(--dark) 18%,rgba(42,46,56,.75) 42%,rgba(42,46,56,.25) 65%,rgba(42,46,56,.05) 100%),
+              linear-gradient(0deg,var(--dark) 0%,rgba(42,46,56,.2) 35%,transparent 60%)}
+.hero-inner{max-width:1100px;width:100%;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.eyebrow-line{width:28px;height:1.5px;background:var(--pink-lt)}
+.eyebrow-text{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-lt)}
+.hero-title{font-size:clamp(30px,4.4vw,46px);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.03;margin-bottom:16px;max-width:16ch}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.7);max-width:56ch;line-height:1.65}
+@media(max-width:720px){
+  .hero{padding:56px 0 40px;min-height:360px}
+  .hero-inner{padding:0 20px}
+  .hero-photo-bg::after{background:linear-gradient(180deg,var(--dark) 0%,rgba(42,46,56,.55) 38%,rgba(42,46,56,.88) 100%)}
+  .hero-sub{max-width:none}
+}
+
+/* ── SECTION SHELL ── */
+.sec-outer{max-width:1100px;margin:0 auto;padding:44px 40px}
+@media(max-width:720px){.sec-outer{padding:32px 20px}}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sec-badge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dark);background:var(--pink-lt);padding:4px 12px;border-radius:20px;flex-shrink:0}
+.sec-title{font-size:21px;font-weight:900;color:#fff}
+.sec-sub{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6;max-width:70ch;margin-bottom:26px}
+
+/* ── COACHING BRIEF ── */
+.brief-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink-lt);
+  border-radius:0 14px 14px 0;padding:22px 24px}
+.brief-card .story-tag{color:var(--pink-lt)}
+.brief-card p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:12px}
+.brief-card p:last-of-type{margin-bottom:0}
+.brief-card p b{color:var(--pink-lt);font-weight:800}
+.brief-sources{font-size:10px;line-height:1.6;color:rgba(255,255,255,.35);margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.brief-sources i{font-style:italic}
+
+/* ── PROFILE CARDS (Section 01) ── */
+.photo-frame{position:relative;margin-bottom:28px;line-height:0}
+.section-photo{width:100%;height:auto;display:block;border-radius:16px}
+.photo-hotspot{position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:8px;cursor:pointer;z-index:2}
+.hotspot-dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--pink-lt);
+  box-shadow:0 0 0 4px rgba(92,107,192,.35);animation:hotspot-pulse 2.2s infinite}
+@keyframes hotspot-pulse{0%,100%{box-shadow:0 0 0 4px rgba(92,107,192,.35)}50%{box-shadow:0 0 0 9px rgba(92,107,192,.15)}}
+.hotspot-tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);
+  width:210px;background:#fff;color:var(--paper-ink);border-radius:10px;padding:12px 14px;
+  box-shadow:0 12px 28px rgba(0,0,0,.32);opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;
+  pointer-events:none;text-align:left}
+.hotspot-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border-width:7px 6px 0;border-style:solid;border-color:#fff transparent transparent}
+.photo-hotspot:hover .hotspot-tip,.photo-hotspot:focus .hotspot-tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.hotspot-tip .hs-role{font-size:12.5px;font-weight:800;color:var(--pink);margin-bottom:3px;display:block}
+.hotspot-tip .hs-text{font-size:12px;line-height:1.5;color:var(--paper-mid);display:block}
+.photo-hotspot.edge-left .hotspot-tip{left:0;transform:translateX(0) translateY(4px)}
+.photo-hotspot.edge-left .hotspot-tip::after{left:16px;transform:none}
+.photo-hotspot.edge-left:hover .hotspot-tip{transform:translateX(0) translateY(0)}
+.photo-hotspot.edge-right .hotspot-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
+.photo-hotspot.edge-right .hotspot-tip::after{left:auto;right:16px;transform:none}
+.photo-hotspot.edge-right:hover .hotspot-tip{transform:translateX(0) translateY(0)}
+@media(max-width:480px){.hotspot-tip{width:170px}}
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+@media(max-width:720px){.profile-grid{grid-template-columns:1fr}}
+.profile-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.profile-role{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:2px}
+.profile-role-full{display:block;font-size:10.5px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.4);margin-bottom:10px}
+.profile-row{margin-bottom:10px}
+.profile-row:last-child{margin-bottom:0}
+.profile-row .k{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px}
+.profile-row .v{font-size:13px;line-height:1.55;color:rgba(255,255,255,.78)}
+
+/* ── COMPARE (Section 02) ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+.compare-col:first-child{border-radius:14px 0 0 14px}
+.compare-col:last-child{border-radius:0 14px 14px 0}
+.compare-col{padding:20px 22px;background:var(--surface)}
+.compare-col+.compare-col{border-left:1px solid var(--line)}
+.compare-col h4{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:12px}
+.compare-col ul{list-style:none}
+.compare-col li{font-size:13px;line-height:1.55;color:rgba(255,255,255,.75);padding-left:14px;position:relative;margin-bottom:8px}
+.compare-col li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--pink-lt)}
+@media(max-width:720px){.compare{grid-template-columns:1fr}.compare-col+.compare-col{border-left:none;border-top:1px solid var(--line)}
+.compare-col:first-child{border-radius:14px 14px 0 0}
+.compare-col:last-child{border-radius:0 0 14px 14px}}
+.gate-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:8px}
+.gate-card h4{font-size:13.5px;font-weight:800;color:var(--pink-lt);margin-bottom:8px}
+.gate-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.72)}
+
+/* ── QUESTION BLOCK (reused everywhere) ── */
+.qblock{margin-top:16px;padding:16px 18px;background:var(--pink-dim);border:1px solid rgba(57,73,171,.35);border-radius:12px}
+.qblock .qlabel{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:6px}
+.qblock .qtext{font-size:14px;font-weight:700;color:#fff;line-height:1.5;margin-bottom:10px}
+.ans-btn{font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85);
+  padding:7px 14px;border-radius:20px;cursor:pointer;transition:background .15s,border-color .15s}
+.ans-btn:hover{border-color:var(--pink-lt);color:var(--pink-lt)}
+.ans-box{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.2)}
+.ans-box.show{display:block}
+.ans-box .ans-tag{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:5px}
+.ans-box p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.85);font-style:italic}
+
+/* ── EXPRESSION CARDS (Section 03) ── */
+.expr-card{background:var(--paper);color:var(--paper-ink);border-radius:16px;padding:24px 26px;margin-bottom:20px;
+  box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.expr-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:var(--pink);color:#fff;font-size:10.5px;font-weight:800;margin-bottom:12px}
+.expr-scenario{font-size:14.5px;line-height:1.7;color:var(--paper-ink)}
+.term-wrap{position:relative;display:inline-block}
+.expr-term{background:none;border:none;font:inherit;font-weight:800;color:var(--amber);cursor:pointer;padding:0 2px;
+  border-bottom:2px dotted var(--amber);text-decoration:none}
+.expr-term:hover{color:#9C7A2E}
+.expr-term.term-dark{color:var(--amber-lt);border-bottom-color:var(--amber-lt)}
+.expr-term.term-dark:hover{color:#EDC97E}
+.expr-term.term-dark .term-tip{color:var(--paper-ink)}
+.term-tip{position:absolute;left:0;bottom:calc(100% + 10px);z-index:40;width:250px;
+  background:#fff;border:1px solid var(--paper-line);border-radius:10px;padding:11px 13px;
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+  opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease}
+.term-tip::after{content:"";position:absolute;top:100%;left:14px;border-width:7px 6px 0;border-style:solid;
+  border-color:#fff transparent transparent}
+.term-wrap:hover .term-tip,.term-wrap:focus-within .term-tip,.term-tip.show{opacity:1;visibility:visible;transform:translateY(0)}
+.term-tip .tip-pt{font-size:12.5px;font-weight:800;color:var(--amber);margin-bottom:3px}
+.term-tip .tip-def{font-size:12.5px;line-height:1.55;color:var(--paper-mid);display:block}
+.term-tip .tip-syn{font-size:11.5px;line-height:1.5;color:var(--paper-mid);display:block;margin-top:7px;padding-top:7px;border-top:1px solid var(--paper-line)}
+.term-tip .tip-syn b{color:var(--paper-ink);font-weight:800}
+@media(max-width:480px){.term-tip{width:210px}}
+.expr-card .qblock{background:rgba(57,73,171,.09);border:1px solid rgba(57,73,171,.28)}
+.expr-card .qblock .qtext{color:var(--paper-ink)}
+.expr-card .ans-btn{border-color:rgba(42,35,24,.3);color:rgba(42,35,24,.75)}
+.expr-card .ans-btn:hover{border-color:var(--pink);color:var(--pink)}
+.expr-card .ans-box{border-top-color:rgba(42,35,24,.18)}
+.expr-card .ans-box .ans-tag{color:var(--paper-mid)}
+.expr-card .ans-box p{color:rgba(42,35,24,.85)}
+.expr-card .action-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-mid);margin:18px 0 8px}
+.expr-card .action-row{gap:8px}
+.expr-card .action-btn{background:#fff;border:1px solid var(--paper-line);color:var(--paper-ink)}
+.expr-card .action-btn:hover{border-color:var(--pink)}
+.expr-card .action-btn.picked{border-color:var(--pink);background:#fff}
+.expr-card .action-fb.good{background:rgba(46,158,110,.1);border:1px solid rgba(46,158,110,.35);color:#1F6B45}
+.expr-card .action-fb.risky{background:rgba(230,57,70,.09);border:1px solid rgba(230,57,70,.32);color:#A32530}
+
+/* ── JUDGMENT CALL (per expression, Section 03) ── */
+.action-row{display:flex;flex-direction:column;gap:9px}
+.action-btn{text-align:left;font-family:inherit;font-size:13px;font-weight:600;color:#fff;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer;
+  transition:border-color .15s,background .15s}
+.action-btn:hover{border-color:var(--pink-lt)}
+.action-btn.picked{border-color:var(--pink-lt);background:rgba(255,255,255,.12)}
+.action-fb{display:none;margin-top:12px;padding:13px 15px;border-radius:10px;font-size:13px;line-height:1.6}
+.action-fb.show{display:block}
+.action-fb.good{background:rgba(46,158,110,.14);border:1px solid rgba(46,158,110,.35);color:#A9EAC4}
+.action-fb.risky{background:rgba(230,57,70,.14);border:1px solid rgba(230,57,70,.35);color:#F3B3B8}
+.action-fb .fb-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;display:block}
+
+/* ── SPONSOR MAP (Section 04) ── */
+.flow-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 20px 18px;margin-bottom:22px}
+.sponsor-flow{width:100%;height:auto;display:block}
+.sponsor-flow .beam{stroke:var(--pink-lt);stroke-width:2;opacity:.5;transition:opacity .2s,stroke-width .2s}
+.sponsor-flow .node-grp:hover .beam{opacity:1;stroke-width:3}
+.sponsor-flow .node-circle{fill:var(--surface-2);stroke:var(--pink-lt);stroke-width:1.5;transition:fill .2s}
+.sponsor-flow .node-grp{cursor:default}
+.sponsor-flow .node-grp:hover .node-circle{fill:var(--pink-lt)}
+.sponsor-flow .node-grp:hover .node-label{fill:var(--dark)}
+.sponsor-flow .node-label{fill:#fff;font-family:Inter,sans-serif;font-weight:800;font-size:15px;text-anchor:middle;pointer-events:none}
+.sponsor-flow .node-detail{fill:rgba(255,255,255,.65);font-family:Inter,sans-serif;font-size:11px;text-anchor:middle;opacity:0;transition:opacity .2s;pointer-events:none}
+.sponsor-flow .node-grp:hover .node-detail{opacity:1}
+.sponsor-flow .node-full{fill:rgba(255,255,255,.5);font-family:Inter,sans-serif;font-size:10.5px;text-anchor:middle;pointer-events:none}
+.sponsor-flow .center-circle{fill:rgba(92,107,192,.22);stroke:var(--pink-lt);stroke-width:1.5}
+.sponsor-flow .center-label{fill:var(--pink-lt);font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em;text-anchor:middle;text-transform:uppercase}
+.flow-caption{font-size:12px;color:rgba(255,255,255,.4);text-align:center;margin-top:2px}
+
+.scenario-picker{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.scn-btn{font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.03em;color:rgba(255,255,255,.7);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:8px 16px;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s}
+.scn-btn:hover{border-color:var(--pink-lt)}
+.scn-btn.active{background:var(--pink-lt);color:var(--dark);border-color:var(--pink-lt)}
+.scenario-text{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  margin-bottom:20px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.82)}
+.scenario-text b{color:#fff;font-weight:700}
+.sponsor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:720px){.sponsor-grid{grid-template-columns:repeat(2,1fr)}}
+.sponsor-pick{font-family:inherit;text-align:center;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:12px;padding:16px 10px;cursor:pointer;color:#fff;transition:border-color .15s,background .15s}
+.sponsor-pick .role{font-size:13px;font-weight:800;letter-spacing:.04em}
+.sponsor-pick:hover{border-color:var(--pink-lt)}
+.sponsor-pick.picked{border-color:var(--pink-lt);background:rgba(255,255,255,.12)}
+.sponsor-fb{display:none;padding:14px 16px;border-radius:10px;font-size:13px;line-height:1.6}
+.sponsor-fb.show{display:block}
+.sponsor-fb.good{background:rgba(46,158,110,.14);border:1px solid rgba(46,158,110,.35);color:#A9EAC4}
+.sponsor-fb.risky{background:rgba(230,57,70,.14);border:1px solid rgba(230,57,70,.35);color:#F3B3B8}
+.sponsor-fb .fb-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;display:block}
+
+/* ── SPONSOR STORY (Section 02) ── */
+.story-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink-lt);
+  border-radius:0 14px 14px 0;padding:22px 24px;margin-bottom:18px}
+.story-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:10px}
+.story-card p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:12px}
+.story-card p:last-of-type{margin-bottom:0}
+.story-photo{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:16px}
+.story-audio{margin-bottom:16px}
+.story-audio .audio-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
+.audio-player{display:flex;align-items:center;gap:14px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px}
+.audio-play{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--pink-lt);border:none;
+  color:var(--dark);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.audio-play:hover{transform:scale(1.06)}
+.audio-play svg{width:16px;height:16px}
+.audio-play .icon-pause{display:none}
+.audio-play.playing .icon-play{display:none}
+.audio-play.playing .icon-pause{display:block}
+.audio-body{flex:1;min-width:0}
+.audio-track{position:relative;height:5px;background:rgba(255,255,255,.15);border-radius:3px;cursor:pointer;margin-bottom:8px}
+.audio-progress{position:absolute;left:0;top:0;height:100%;width:0%;background:var(--pink-lt);border-radius:3px;
+  transition:width .1s linear}
+.audio-track:hover .audio-progress::after{transform:scale(1)}
+.audio-progress::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%) scale(0);
+  width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .12s ease}
+.audio-times{display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+
+/* ── CHECKPOINT SLIDE-IN ── */
+.checkpoint-trigger{background:none;border:none;font:inherit;font-size:12.5px;font-weight:800;color:var(--pink-lt);
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;margin-left:2px}
+.checkpoint-trigger:hover{color:#8B95E0}
+.cp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;opacity:0;visibility:hidden;transition:opacity .25s}
+.cp-overlay.show{opacity:1;visibility:visible}
+.cp-panel{position:fixed;top:0;right:0;height:100%;width:460px;max-width:92vw;background:var(--paper);color:var(--paper-ink);
+  border-left:1px solid var(--paper-line);z-index:301;transform:translateX(100%);transition:transform .3s ease;
+  overflow-y:auto;padding:34px 30px 44px;box-shadow:-10px 0 40px rgba(0,0,0,.35)}
+.cp-panel.show{transform:translateX(0)}
+.cp-close{position:absolute;top:20px;right:20px;background:none;border:1px solid var(--paper-line);color:var(--paper-ink);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center}
+.cp-close:hover{border-color:var(--pink);color:var(--pink)}
+.cp-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-mid);margin-bottom:10px}
+.cp-title{font-size:20px;font-weight:900;color:var(--paper-ink);margin-bottom:6px;padding-right:40px;line-height:1.2}
+.cp-doc-line{width:100%;height:1px;background:var(--paper-line);margin:16px 0 22px}
+.cp-sub{font-size:12.5px;color:var(--paper-mid);line-height:1.6;margin-bottom:22px}
+.cp-legend{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.cp-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--paper-mid)}
+.cp-legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.cp-legend-dot.existing{background:var(--paper-mid)}
+.cp-legend-dot.new{background:var(--pink-lt)}
+.cp-step{display:flex;gap:14px;margin-bottom:22px}
+.cp-step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--paper-ink);color:var(--paper);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.cp-step.is-new .cp-step-num{background:var(--pink-lt);color:#fff}
+.cp-step-body h5{font-size:13.5px;font-weight:800;color:var(--paper-ink);margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cp-step-body p{font-size:12.5px;line-height:1.6;color:var(--paper-mid)}
+.step-badge{font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:10px}
+.step-badge.existing{background:rgba(42,35,24,.08);color:var(--paper-mid)}
+.step-badge.new{background:rgba(57,73,171,.1);color:var(--pink);border:1px solid rgba(57,73,171,.3)}
+.cp-callout{margin-top:8px;padding:14px 16px;background:rgba(57,73,171,.08);border:1px solid rgba(57,73,171,.25);
+  border-radius:10px;font-size:12.5px;line-height:1.65;color:var(--paper-ink)}
+
+/* ── RENATA REPORTS (Intervention Moments) ── */
+.report-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:24px}
+.report-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.report-avatar{width:32px;height:32px;border-radius:50%;background:var(--pink-lt);color:var(--dark);
+  font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.report-meta{display:flex;flex-direction:column}
+.report-name{font-size:12.5px;font-weight:800;color:#fff}
+.report-context{font-size:11px;color:rgba(255,255,255,.45)}
+.report-msg{background:rgba(255,255,255,.06);border-radius:4px 14px 14px 14px;padding:14px 16px;
+  font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.85);font-style:italic;margin-bottom:18px}
+.intervention-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:10px}
+
+/* ── DEBATE (Section 05) ── */
+.debate-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink-lt);
+  border-radius:0 14px 14px 0;padding:20px 22px;margin-bottom:14px}
+.debate-num{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:8px}
+.debate-q{font-size:15px;font-weight:700;color:#fff;line-height:1.5}
+.debate-card .qblock{background:rgba(57,73,171,.09);border-color:rgba(57,73,171,.28);margin-top:14px}
+.debate-card .qblock .qlabel{color:var(--pink-lt)}
+.debate-card .ans-btn:hover{border-color:var(--pink-lt);color:var(--pink-lt)}
+
+/* ── FOOTER ── */
+.foot{max-width:1100px;margin:0 auto;padding:10px 40px 70px;text-align:center}
+.foot p{font-size:12px;color:rgba(255,255,255,.35)}
+@media(max-width:720px){.foot{padding:10px 20px 60px}}
+
+/* ── POLICY DOCUMENT ── */
+.policy-doc{background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.28);padding:44px 48px;margin-bottom:8px}
+.policy-letterhead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  border-bottom:3px solid var(--paper-ink);padding-bottom:18px;margin-bottom:14px;font-family:Inter,sans-serif}
+.policy-brand{font-size:17px;font-weight:900;color:var(--paper-ink);letter-spacing:-.01em}
+.policy-brand-sub{font-size:9.5px;color:var(--paper-mid);text-transform:uppercase;letter-spacing:.09em;margin-top:4px}
+.policy-doc-meta{text-align:right;font-size:10px;color:var(--paper-mid);line-height:1.7;flex-shrink:0}
+.policy-doc-meta b{color:var(--paper-ink);font-weight:700}
+.policy-doc-title{font-family:Inter,sans-serif;font-weight:800;font-size:16.5px;color:var(--paper-ink);
+  margin-bottom:8px;padding-top:20px}
+.policy-doc-intro{font-family:Georgia,'Times New Roman',serif;font-size:12.5px;font-style:italic;
+  color:var(--paper-mid);line-height:1.7;margin-bottom:30px;padding-bottom:22px;border-bottom:1px dashed var(--paper-line)}
+.policy-section{margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid rgba(42,35,24,.1)}
+.policy-section:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.policy-num{font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:6px}
+.policy-title{font-family:Inter,sans-serif;font-size:15px;font-weight:800;color:var(--paper-ink);margin-bottom:12px}
+.policy-text{font-size:13.5px;line-height:1.8;color:rgba(42,35,24,.85);font-family:Georgia,'Times New Roman',serif}
+.policy-sig{margin-top:6px;padding-top:20px;border-top:2px solid var(--paper-ink);font-family:Inter,sans-serif;
+  font-size:10.5px;color:var(--paper-mid);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.policy-sig b{color:var(--paper-ink);font-weight:700}
+.plain-btn{font-family:Inter,sans-serif;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--pink);background:none;border:none;border-bottom:1.5px solid rgba(57,73,171,.35);
+  padding:0 0 2px;cursor:pointer;margin-top:14px;display:inline-flex;align-items:center;gap:6px}
+.plain-btn:hover{color:#242F7A;border-color:#242F7A}
+
+/* ── PLAIN ENGLISH MODAL ── */
+.checkpoint-trigger{background:none;border:none;font:inherit;font-size:12.5px;font-weight:800;color:var(--pink-lt);
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;margin-left:2px}
+.checkpoint-trigger:hover{color:#8B95E0}
+.cp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:none;
+  align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .2s ease}
+.cp-overlay.show{display:flex;opacity:1}
+.cp-panel{background:var(--paper);color:var(--paper-ink);border-radius:16px;max-width:560px;width:100%;
+  max-height:86vh;overflow-y:auto;padding:36px 36px 40px;box-shadow:0 30px 70px rgba(0,0,0,.45);
+  position:relative;transform:scale(.96);opacity:0;transition:transform .2s ease,opacity .2s ease}
+.cp-panel.show{transform:scale(1);opacity:1}
+.cp-close{position:absolute;top:18px;right:18px;background:none;border:1px solid var(--paper-line);color:var(--paper-ink);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center}
+.cp-close:hover{border-color:var(--pink);color:var(--pink)}
+.cp-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-mid);margin-bottom:10px}
+.cp-title{font-size:20px;font-weight:900;color:var(--paper-ink);margin-bottom:6px;padding-right:40px;line-height:1.25}
+.cp-doc-line{width:100%;height:1px;background:var(--paper-line);margin:16px 0 20px}
+.cp-plain-text{font-size:14px;line-height:1.75;color:var(--paper-ink);margin-bottom:20px}
+.cp-example{padding:14px 16px;background:rgba(57,73,171,.08);border:1px solid rgba(57,73,171,.25);border-radius:10px}
+.cp-example-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:7px}
+.cp-example p{font-size:12.5px;line-height:1.65;color:var(--paper-ink)}
+@media(max-width:600px){.cp-panel{padding:28px 22px 32px}}
+
+/* ── GLOSSARY DRAWER ── */
+.glossary-fab{position:fixed;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;background:var(--pink-lt);
+  color:var(--dark);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:150;transition:transform .15s ease}
+.glossary-fab:hover{transform:scale(1.06)}
+.glossary-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:160}
+.glossary-overlay.open{display:block}
+.glossary-drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;background:var(--dark);
+  border-left:1px solid var(--line);z-index:161;transition:right .3s ease;display:flex;flex-direction:column}
+.glossary-drawer.open{right:0}
+.glossary-drawer-head{background:var(--ink);color:#fff;padding:18px 20px;display:flex;align-items:center;
+  justify-content:space-between;flex:none;border-bottom:1px solid var(--line)}
+.glossary-drawer-head span{font-size:14px;font-weight:800}
+.glossary-drawer-close{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);border:none;
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.glossary-drawer-body{flex:1;overflow-y:auto;padding:20px 20px 40px}
+.glossary-group{margin-bottom:24px}
+.glossary-group-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:10px}
+.glossary-row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.glossary-pt{font-size:12.5px;font-weight:800;color:#fff;margin-bottom:3px}
+.glossary-en{font-size:12.5px;font-weight:700;color:var(--pink-lt);margin-bottom:5px}
+.glossary-def{font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.55}
+.glossary-ex{font-size:11px;color:rgba(255,255,255,.45);font-style:italic;line-height:1.5;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+
+/* ── INTERVIEW CARD ── */
+.interview-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+.interview-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.interview-avatar{width:32px;height:32px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);
+  color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.interview-meta{display:flex;flex-direction:column}
+.interview-name{font-size:12.5px;font-weight:800;color:#fff}
+.interview-role{font-size:11px;color:rgba(255,255,255,.45)}
+.interview-quote{background:rgba(255,255,255,.06);border-radius:4px 14px 14px 14px;padding:14px 16px;
+  font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.85);font-style:italic;margin-bottom:18px}
+.verdict-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
+.report-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-lt);margin:16px 0 8px}
+.report-box{background:rgba(57,73,171,.08);border:1px solid rgba(57,73,171,.25);border-radius:10px;padding:13px 15px;
+  font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.85);font-style:italic;display:none}
+.report-box.show{display:block}
+.verdict-box{background:rgba(46,158,110,.1);border:1px solid rgba(46,158,110,.3);border-radius:10px;padding:15px 17px;
+  font-size:13px;line-height:1.7;color:#A9EAC4;margin-top:4px}
+.verdict-box .fb-tag{color:#A9EAC4}
+.verdict-box b{color:#fff}
+.plan-box{background:rgba(46,158,110,.08);border:1px solid rgba(46,158,110,.28);border-radius:10px;padding:16px 18px;margin-top:4px}
+.plan-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A9EAC4;margin-bottom:12px;display:block}
+.plan-step{display:flex;gap:12px;margin-bottom:12px}
+.plan-step:last-child{margin-bottom:0}
+.plan-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:rgba(46,158,110,.35);color:#fff;
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.plan-step-text{font-size:13px;line-height:1.65;color:rgba(255,255,255,.85)}
+.plan-step-text b{color:#fff}
+.reflect-block{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.reflect-label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-lt);margin-bottom:8px}
+.reflect-prompt{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;margin-bottom:10px}
+.reflect-textarea{width:100%;min-height:84px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;color:#fff;font-family:Inter,sans-serif;font-size:13px;line-height:1.6;
+  resize:vertical}
+.reflect-textarea:focus{outline:none;border-color:var(--pink-lt)}
+.reflect-textarea::placeholder{color:rgba(255,255,255,.35)}
+.reflect-saved{font-size:10.5px;color:rgba(255,255,255,.35);margin-top:6px;opacity:0;transition:opacity .3s}
+.reflect-saved.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-mark">EIC</div>
+    <span class="hdr-meta">B1+ · Strategic HR</span>
+  </div>
+  <div class="hdr-right">
+    <a class="hdr-link" href="aml-kyc-escalation.html">← The First to Know</a>
+    <span class="hdr-badge">PIP Policy</span>
+  </div>
+</header>
+
+
+<div class="page">
+<nav class="module-nav">
+  <div class="module-nav-inner">
+    <a class="module-nav-item" href="op-navigating-power.html">1 · Navigating Power</a>
+    <a class="module-nav-item" href="op-information-map.html">2 · The Information Map</a>
+    <a class="module-nav-item" href="coc-conflicts-of-interest.html">3 · Reading the Fine Print</a>
+    <a class="module-nav-item" href="aml-kyc-escalation.html">4 · The First to Know</a>
+    <a class="module-nav-item active" href="pip-paper-trail.html">5 · The Paper Trail</a>
+  </div>
+</nav>
+
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Strategic HR · Performance Improvement Plans</span></div>
+      <h1 class="hero-title">The Paper Trail</h1>
+      <p class="hero-sub">A Performance Improvement Plan is supposed to be a genuine chance to improve. Too often, it's used as a slow, deniable way to build a case for firing someone. The difference between the two isn't intention, it's documentation. This lesson is about knowing which one you're looking at, and what to do either way.</p>
+    </div>
+  </section>
+
+  <div class="sec-outer" style="padding-bottom:0">
+    <div class="brief-card">
+      <div class="story-tag">Before You Start · Reading the Real Story</div>
+      <p><b>The reality:</b> A Gallup study found that managers account for roughly 70% of the variance in team engagement, so when someone's performance drops, the manager's own conduct is often just as relevant as the employee's. Employment lawyers and HR researchers are consistent on a harder point too: a significant share of PIPs are never meant as genuine improvement tools. They're built specifically to create what attorneys call a "paper trail", documentation used to justify a termination decision that was already made.</p>
+      <p><b>Your job:</b> not deciding who stays or goes. You're reading the paper trail itself, checking whether a plan has the real ingredients (clear goals, actual support, honest timing) or whether it's a shortcut dressed up as a process. The clearest warning signs, according to employment attorneys, are goals that shift partway through, timing that follows a complaint too closely, and targets no reasonable person could meet.</p>
+      <p>This lesson works like the one before it. You'll hear an account, check it against Valore Bank's PIP Policy, then draft the plan: what happens next, and how you'd put it to Renata, clearly, without protecting anyone who doesn't deserve it.</p>
+      <div class="brief-sources">Sources: Brightmine, "5 Ways to Improve Performance Improvement Plan Outcomes" (citing Gallup research on manager impact). · 1000Attorneys.com, "Termination on a PIP: When the Performance Improvement Plan Is the Pretext." · 1818 Legal, "Were You Put on a Performance Improvement Plan?"</div>
+    </div>
+  </div>
+
+  <div class="sec-outer" style="padding-top:22px;padding-bottom:8px">
+    <div class="sec-label"><span class="sec-badge">Lead-In</span></div>
+    <div class="debate-card">
+      <div class="debate-num">Question 01</div>
+      <p class="debate-q">What is the difference between a plan meant to help someone improve and a plan meant to document why they're about to be let go?</p>
+    </div>
+    <div class="debate-card">
+      <div class="debate-num">Question 02</div>
+      <p class="debate-q">Why might timing, not content, be the strongest signal that a PIP isn't genuine?</p>
+    </div>
+  </div>
+
+  <div class="sec-outer">
+    <div class="sec-label"><span class="sec-badge">01</span><span class="sec-title">The Policy</span></div>
+    <p class="sec-sub">This is the actual language from Valore Bank's Performance Improvement Plan Policy. Read it once in full. If a section feels dense, click "Plain English" to see it broken down, with a real example.</p>
+
+    <div class="policy-doc">
+      <div class="policy-letterhead">
+        <div>
+          <div class="policy-brand">VALORE BANK</div>
+          <div class="policy-brand-sub">Human Resources</div>
+        </div>
+        <div class="policy-doc-meta">
+          <div><b>Document</b> HR-3.4</div>
+          <div><b>Effective</b> January 1, 2026</div>
+          <div><b>Owner</b> Human Resources Department</div>
+        </div>
+      </div>
+
+      <div class="policy-doc-title">Performance Improvement Plan (PIP) Policy</div>
+      <p class="policy-doc-intro">This policy applies to all managers initiating a formal Performance Improvement Plan for a direct report. It governs when a PIP may be issued, what it must contain, how it must be run, how it concludes, and the protections in place against its misuse.</p>
+
+      <div class="policy-section">
+        <div class="policy-num">Section 1</div>
+        <div class="policy-title">Eligibility &amp; Trigger Criteria</div>
+        <p class="policy-text">A PIP may only be initiated after the employee has already received clear, documented feedback about the specific performance gap on at least one prior occasion, at least two weeks before the plan begins. A PIP may not serve as the first formal notice of a concern, and may not be initiated within thirty days of an employee engaging in a <span class="term-wrap"><button class="expr-term">protected activity</button><span class="term-tip"><span class="tip-pt">atividade protegida por lei</span><span class="tip-def">Uma ação que a lei protege contra retaliação, como fazer uma denúncia, pedir licença, ou relatar assédio.</span><span class="tip-syn"><b>Other ways to say this:</b> legally protected action, whistleblowing or leave requests</span></span></span>, unless the underlying concern was independently and thoroughly documented before that activity occurred.</p>
+        <button class="plain-btn" onclick="openPlain('1')">Plain English →</button>
+      </div>
+
+      <div class="policy-section">
+        <div class="policy-num">Section 2</div>
+        <div class="policy-title">Plan Requirements &amp; Documentation</div>
+        <p class="policy-text">Every PIP must be a written document specifying the specific performance gap, measurable goals tied to the employee's actual role and peer benchmarks, the resources and support the company will provide, and a fixed timeline, typically 30, 60, or 90 days. Goals may not be modified once the plan is in effect, except to make them easier to meet. A verbal instruction to "do better" does not constitute a valid PIP.</p>
+        <button class="plain-btn" onclick="openPlain('2')">Plain English →</button>
+      </div>
+
+      <div class="policy-section">
+        <div class="policy-num">Section 3</div>
+        <div class="policy-title">Check-In Cadence &amp; Manager Obligations</div>
+        <p class="policy-text">The employee's manager must hold and document at least one formal check-in every two weeks for the duration of the plan, at the <span class="term-wrap"><button class="expr-term">cadence</button><span class="term-tip"><span class="tip-pt">ritmo, frequência regular</span><span class="tip-def">A frequência regular com que algo deve acontecer, aqui usada pra exigir reuniões de acompanhamento constantes.</span><span class="tip-syn"><b>Other ways to say this:</b> regular rhythm, recurring schedule</span></span></span> set out in the plan. Each check-in must address specific progress against the stated goals and must be recorded in writing and shared with the employee. A PIP in which the required check-ins were not held or documented may not be used as grounds for termination, regardless of the outcome.</p>
+        <button class="plain-btn" onclick="openPlain('3')">Plain English →</button>
+      </div>
+
+      <div class="policy-section">
+        <div class="policy-num">Section 4</div>
+        <div class="policy-title">Outcomes &amp; Decision Points</div>
+        <p class="policy-text">At the conclusion of the plan period, the manager must document one of three outcomes: successful completion, in which case the PIP is closed and may not be referenced in future negative performance discussions without a new, separate incident; extension, granted when partial progress was made and the specific reasons for extending are documented; or <span class="term-wrap"><button class="expr-term">grounds for termination</button><span class="term-tip"><span class="tip-pt">motivo/justificativa para demissão</span><span class="tip-def">A razão documentada e válida que justifica encerrar o vínculo empregatício de alguém.</span><span class="tip-syn"><b>Other ways to say this:</b> justification for dismissal, basis for firing</span></span></span>, which requires a written summary demonstrating the employee failed to meet the specific, previously agreed goals despite the support outlined in Section 2.</p>
+        <button class="plain-btn" onclick="openPlain('4')">Plain English →</button>
+      </div>
+
+      <div class="policy-section">
+        <div class="policy-num">Section 5</div>
+        <div class="policy-title">Prohibited Uses &amp; Retaliation Protections</div>
+        <p class="policy-text">A PIP may never be used as a substitute for addressing a manager's own management failures, nor as a mechanism to build a record against an employee for reasons unrelated to documented performance. Any employee who believes a PIP was issued in retaliation for a protected activity, or was built with goals no reasonable person could meet, may request an <span class="term-wrap"><button class="expr-term">independent review</button><span class="term-tip"><span class="tip-pt">revisão independente</span><span class="tip-def">Uma análise feita por alguém sem interesse direto no caso, geralmente RH, pra garantir imparcialidade.</span><span class="tip-syn"><b>Other ways to say this:</b> impartial review, neutral assessment</span></span></span> by Human Resources before the plan takes effect.</p>
+        <button class="plain-btn" onclick="openPlain('5')">Plain English →</button>
+      </div>
+
+      <div class="policy-sig">
+        <div><b>Approved by</b> Valore Bank Human Resources Department</div>
+        <div><b>Last reviewed</b> January 1, 2026</div>
+      </div>
+    </div>
+  </div>
+
+<div class="cp-overlay" id="cp-overlay" onclick="closePlain()">
+  <aside class="cp-panel" id="cp-panel" onclick="event.stopPropagation()">
+    <button class="cp-close" onclick="closePlain()" aria-label="Close">✕</button>
+    <div class="cp-eyebrow">Plain English</div>
+    <h3 class="cp-title" id="plainTitle">Section title</h3>
+    <div class="cp-doc-line"></div>
+    <p class="cp-plain-text" id="plainText">Plain text</p>
+    <div class="cp-example">
+      <div class="cp-example-label">Example</div>
+      <p id="plainExample">Example text</p>
+    </div>
+  </aside>
+</div>
+
+  <div class="sec-outer">
+  <div class="sec-outer">
+    <div class="sec-label"><span class="sec-badge">02</span><span class="sec-title">The Language</span></div>
+    <p class="sec-sub">Eight terms you'll need to tell a genuine improvement plan from one that's already decided the outcome.</p>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">1</span>
+      <p class="expr-scenario">A manager says an employee is "just not cutting it anymore," but can't point to a single missed deadline or metric. Without a specific, documented <span class="term-wrap"><button class="expr-term">performance gap</button><span class="term-tip"><span class="tip-pt">lacuna de desempenho</span><span class="tip-def">A diferença concreta e específica entre o que se espera de alguém e o que essa pessoa realmente está entregando.</span><span class="tip-syn"><b>Other ways to say this:</b> performance shortfall, specific deficiency</span></span></span>, there's nothing concrete for a PIP to actually address.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why does the policy require a specific performance gap, not just a general impression that someone isn't performing well?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>A general impression can't be measured or improved against, and it opens the door to bias. A specific gap gives both sides something concrete to work with, and something a later review can actually check.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p1a" onclick="pickAction(this)">Advise the manager to name specific, measurable examples before any PIP proceeds</button>
+        <button class="action-btn" data-fb="p1b" onclick="pickAction(this)">Let the manager proceed with the PIP based on their general impression</button>
+        <button class="action-btn" data-fb="p1c" onclick="pickAction(this)">Suggest the manager wait a few more months for examples to appear</button>
+      </div>
+      <div class="action-fb good" id="p1a"><span class="fb-tag">Solid move</span>Section 1 exists exactly for this: a vague impression isn't a valid trigger. Specific examples give the plan something real to work from.</div>
+      <div class="action-fb risky" id="p1b"><span class="fb-tag">Risky</span>Proceeding on impression alone skips the documentation requirement Section 1 is built around, and leaves the plan hard to defend later.</div>
+      <div class="action-fb risky" id="p1c"><span class="fb-tag">Risky</span>Waiting for examples to appear on their own delays a conversation the manager should already be having directly with the employee.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">2</span>
+      <p class="expr-scenario">A new PIP sets a sales target 50% higher than any rep on the team has ever hit. Asked why, the manager says, "I want them to really push." Without a fair <span class="term-wrap"><button class="expr-term">benchmark</button><span class="term-tip"><span class="tip-pt">referência, parâmetro de comparação</span><span class="tip-def">Um padrão de comparação justo, geralmente baseado no que colegas na mesma função realmente conseguem alcançar.</span><span class="tip-syn"><b>Other ways to say this:</b> reference point, comparison standard</span></span></span> tied to peers, the goal isn't really achievable.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why does comparing a PIP's goals to peer benchmarks matter, even if the goals sound ambitious rather than obviously unfair?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>Ambition and achievability aren't the same thing. A goal no peer has ever hit isn't a stretch goal, it's a guaranteed failure dressed up as a challenge, which is exactly what Section 2 exists to catch.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p2a" onclick="pickAction(this)">Accept the target, since ambitious goals can motivate stronger performance overall</button>
+        <button class="action-btn" data-fb="p2b" onclick="pickAction(this)">Flag the goal as inconsistent with peer benchmarks and recommend revising it</button>
+        <button class="action-btn" data-fb="p2c" onclick="pickAction(this)">Lower the target slightly, without checking what any peer has achieved</button>
+      </div>
+      <div class="action-fb good" id="p2b"><span class="fb-tag">Solid move</span>Checking the target against real peer performance is exactly what Section 2 asks for, and it's the only way to tell ambition from an unreachable bar.</div>
+      <div class="action-fb risky" id="p2a"><span class="fb-tag">Risky</span>Calling this ambitious skips the actual test: whether anyone in the role has ever come close to hitting it.</div>
+      <div class="action-fb risky" id="p2c"><span class="fb-tag">Risky</span>Adjusting the number without checking real peer data is still a guess, not a benchmark.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">3</span>
+      <p class="expr-scenario">In a private conversation, a manager admits: "Honestly, I already know I want this person gone. The PIP is just so HR doesn't come after us later." The performance concerns might be real, but this reveals the plan as a <span class="term-wrap"><button class="expr-term">pretext</button><span class="term-tip"><span class="tip-pt">pretexto, desculpa</span><span class="tip-def">Uma razão declarada que esconde o verdadeiro motivo de uma ação, geralmente pra fazer algo parecer legítimo.</span><span class="tip-syn"><b>Other ways to say this:</b> false justification, cover story</span></span></span> for a decision already made.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why is admitting a predetermined outcome a problem, even if the employee's performance genuinely has issues?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>A pretextual PIP isn't run in good faith, so no outcome from it can be trusted, not the check-ins, not the goals, not the final decision. Real performance issues still need a real process, not a shortcut wearing its uniform.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p3a" onclick="pickAction(this)">Flag this directly to Renata and recommend Legal review the plan</button>
+        <button class="action-btn" data-fb="p3b" onclick="pickAction(this)">Let the PIP continue, since the performance issues themselves are real</button>
+        <button class="action-btn" data-fb="p3c" onclick="pickAction(this)">Advise the manager privately to be more careful next time</button>
+      </div>
+      <div class="action-fb good" id="p3a"><span class="fb-tag">Solid move</span>A stated predetermined outcome is exactly the kind of admission Legal needs to see before this plan moves any further.</div>
+      <div class="action-fb risky" id="p3b"><span class="fb-tag">Risky</span>Real performance issues don't excuse a process the manager has already admitted is decided in advance.</div>
+      <div class="action-fb risky" id="p3c"><span class="fb-tag">Risky</span>Coaching the manager to be more discreet addresses the comment, not the actual problem underneath it.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">4</span>
+      <p class="expr-scenario">An employee later discovers that every minor mistake from the past year, most never even mentioned to them at the time, appeared suddenly in their PIP paperwork. It reads less like ongoing feedback and more like a <span class="term-wrap"><button class="expr-term">paper trail</button><span class="term-tip"><span class="tip-pt">rastro documental</span><span class="tip-def">Um conjunto de documentos criado, às vezes depois do fato, pra justificar uma decisão que já foi tomada.</span><span class="tip-syn"><b>Other ways to say this:</b> documentation trail, written record built after the fact</span></span></span> being built after the fact.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why does building a paper trail retroactively undermine a PIP, even if every listed incident is technically true?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>The point of documentation is to give someone a real chance to correct course as issues happen, not to compile evidence after the decision is already made. True incidents assembled retroactively still fail the purpose the policy protects.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p4a" onclick="pickAction(this)">Accept the documentation as valid, since every incident listed actually happened</button>
+        <button class="action-btn" data-fb="p4b" onclick="pickAction(this)">Tell the employee to work harder given everything apparently went wrong</button>
+        <button class="action-btn" data-fb="p4c" onclick="pickAction(this)">Ask when the employee was actually told about each incident first</button>
+      </div>
+      <div class="action-fb good" id="p4c"><span class="fb-tag">Solid move</span>This is the real test: contemporaneous feedback versus a record assembled after the fact. Asking the timing question exposes which one this actually is.</div>
+      <div class="action-fb risky" id="p4a"><span class="fb-tag">Risky</span>Truth alone doesn't validate the process. Section 1 requires the employee to have known about issues as they happened, not after.</div>
+      <div class="action-fb risky" id="p4b"><span class="fb-tag">Risky</span>Telling the employee to work harder responds to the symptom while ignoring that the documentation itself may be improperly built.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">5</span>
+      <p class="expr-scenario">After weeks of an unreasonably harsh PIP, an employee resigns, saying the conditions made it impossible to stay. Depending on how the plan was run, this could be treated as <span class="term-wrap"><button class="expr-term">constructive dismissal</button><span class="term-tip"><span class="tip-pt">demissão indireta</span><span class="tip-def">Quando a empresa não demite formalmente, mas cria condições tão ruins que a pessoa é forçada a se demitir.</span><span class="tip-syn"><b>Other ways to say this:</b> forced resignation, effective termination</span></span></span>: not fired outright, but pushed out all the same.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why might a company be just as exposed to legal risk from a resignation as from an actual firing?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>If the conditions were designed to force someone out, the label on the exit doesn't change the underlying reality. A resignation obtained through an unreasonable process can carry the same legal weight as a termination.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p5a" onclick="pickAction(this)">Treat this as an ordinary resignation, since the employee left voluntarily</button>
+        <button class="action-btn" data-fb="p5b" onclick="pickAction(this)">Review whether the plan's conditions met Section 2's fairness requirements first</button>
+        <button class="action-btn" data-fb="p5c" onclick="pickAction(this)">Ask the manager to quietly reassure the rest of the team</button>
+      </div>
+      <div class="action-fb good" id="p5b"><span class="fb-tag">Solid move</span>The resignation being voluntary on paper doesn't settle it. Reviewing the plan's actual conditions is what determines whether this was truly a free choice.</div>
+      <div class="action-fb risky" id="p5a"><span class="fb-tag">Risky</span>Calling it voluntary without reviewing the conditions ignores exactly the question that determines real legal exposure here.</div>
+      <div class="action-fb risky" id="p5c"><span class="fb-tag">Risky</span>Managing team perception does nothing to address whether the underlying process was actually fair.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">6</span>
+      <p class="expr-scenario">A manager provides every resource promised in the plan, meets every check-in on schedule, and genuinely adjusts the approach when the employee struggles with one specific goal. Whatever the outcome, this manager is clearly running the process in <span class="term-wrap"><button class="expr-term">good faith</button><span class="term-tip"><span class="tip-pt">boa-fé</span><span class="tip-def">Agir com intenção honesta e genuína, sem segundas intenções ou plano oculto.</span><span class="tip-syn"><b>Other ways to say this:</b> honest intent, genuine effort</span></span></span>.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why does the manager's good faith matter separately from whether the employee ultimately succeeds or fails?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>A good-faith process protects the company even if the outcome is termination, because it shows the plan was a genuine opportunity, not a script written in advance. Good faith is about the process, not the result.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p6a" onclick="pickAction(this)">Support moving to Section 4's termination outcome, given the fair process</button>
+        <button class="action-btn" data-fb="p6b" onclick="pickAction(this)">Extend the plan regardless of outcome, simply because the manager behaved well</button>
+        <button class="action-btn" data-fb="p6c" onclick="pickAction(this)">Assume good faith alone guarantees fairness, without checking the documented goals</button>
+      </div>
+      <div class="action-fb good" id="p6a"><span class="fb-tag">Solid move</span>A well-run process supports whatever honest outcome the results point to, termination included, precisely because the process itself was fair.</div>
+      <div class="action-fb risky" id="p6b"><span class="fb-tag">Risky</span>Extending automatically ignores what the actual results show, and turns a fair process into an indefinite one.</div>
+      <div class="action-fb risky" id="p6c"><span class="fb-tag">Risky</span>Good behavior during the process still needs to be checked against Section 2's actual written requirements, not assumed.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">7</span>
+      <p class="expr-scenario">After a fully documented 90-day PIP with every check-in recorded, an employee still misses the agreed goals. The company moves to terminate, citing the PIP record as clear <span class="term-wrap"><button class="expr-term">termination for cause</button><span class="term-tip"><span class="tip-pt">demissão por justa causa</span><span class="tip-def">O encerramento do vínculo empregatício com base em uma razão documentada e válida, não arbitrária.</span><span class="tip-syn"><b>Other ways to say this:</b> justified dismissal, documented termination</span></span></span>.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">What makes this termination different from one based only on a manager's general dissatisfaction?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>Every step, the initial gap, the goals, the check-ins, the outcome, is documented and traceable to Sections 1 through 4. That record is what separates a defensible termination from one that's just a manager's opinion with no paper trail behind it.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p7a" onclick="pickAction(this)">Recommend extending the plan again, despite no new circumstances arising</button>
+        <button class="action-btn" data-fb="p7b" onclick="pickAction(this)">Advise skipping the final written summary, since the outcome seems obvious</button>
+        <button class="action-btn" data-fb="p7c" onclick="pickAction(this)">Confirm the documentation is complete, then support the termination proceeding</button>
+      </div>
+      <div class="action-fb good" id="p7c"><span class="fb-tag">Solid move</span>With every step properly documented, this termination stands on the record itself, not on anyone's opinion of how things went.</div>
+      <div class="action-fb risky" id="p7a"><span class="fb-tag">Risky</span>Extending again with no new circumstances undermines a process that was already run fully and fairly to its conclusion.</div>
+      <div class="action-fb risky" id="p7b"><span class="fb-tag">Risky</span>Skipping the final summary throws away the one document that makes this termination defensible later.</div>
+    </div>
+
+    <div class="expr-card judgment-block">
+      <span class="expr-num">8</span>
+      <p class="expr-scenario">An employee is placed on a PIP two weeks after filing a complaint about their manager's conduct. The manager insists the timing is a coincidence, but the pattern reads as possible <span class="term-wrap"><button class="expr-term">retaliation</button><span class="term-tip"><span class="tip-pt">retaliação</span><span class="tip-def">Punir alguém, direta ou indiretamente, por ter feito algo legalmente protegido, como uma denúncia.</span><span class="tip-syn"><b>Other ways to say this:</b> reprisal, punitive response</span></span></span>.</p>
+      <div class="qblock">
+        <div class="qlabel">Think about it</div>
+        <div class="qtext">Why does timing alone raise a retaliation concern, even without direct proof of intent?</div>
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>Regulators and courts often treat suspicious timing as circumstantial evidence of retaliation, because intent is rarely stated outright. The burden shifts to the company to show the PIP was already justified before the complaint, not after it.</p></div>
+      </div>
+      <div class="action-label">Your call, reporting this to Renata</div>
+      <div class="action-row">
+        <button class="action-btn" data-fb="p8a" onclick="pickAction(this)">Proceed with the PIP as scheduled, since the manager denies any intent</button>
+        <button class="action-btn" data-fb="p8b" onclick="pickAction(this)">Escalate for independent review, given the timing right after the complaint</button>
+        <button class="action-btn" data-fb="p8c" onclick="pickAction(this)">Quietly delay the PIP by a few weeks without addressing the concern</button>
+      </div>
+      <div class="action-fb good" id="p8b"><span class="fb-tag">Solid move</span>The timing itself is enough to warrant a Section 5 independent review, before the plan takes effect, not after any damage is done.</div>
+      <div class="action-fb risky" id="p8a"><span class="fb-tag">Risky</span>A denial of intent doesn't resolve what the timing itself already raises as a legitimate concern.</div>
+      <div class="action-fb risky" id="p8c"><span class="fb-tag">Risky</span>A quiet delay doesn't address the underlying question, and can look worse later if the timing concern resurfaces.</div>
+    </div>
+  </div>
+
+    <div class="sec-label"><span class="sec-badge">03</span><span class="sec-title">The Interview &amp; The Plan</span></div>
+    <p class="sec-sub">Four real moments involving a Performance Improvement Plan. For each one, see the plan, then think about how you'd actually run it yourself.</p>
+
+    <div class="interview-card">
+      <div class="interview-header">
+        <div class="interview-avatar">M</div>
+        <div class="interview-meta"><span class="interview-name">Marcos Vidal</span><span class="interview-role">Director, Corporate Banking</span></div>
+      </div>
+      <div class="interview-quote">"Honestly, I already know I want this person gone. The PIP is just so HR doesn't come after us later. I'll fill in the details however they need to look."</div>
+      <div class="verdict-label">The plan</div>
+      <div class="plan-box">
+        <span class="plan-tag">Section 1 &amp; Section 5</span>
+        <div class="plan-step"><span class="plan-num">1</span><div class="plan-step-text"><b>Do not let this PIP proceed as described.</b> A predetermined outcome fails the good-faith requirement in Section 5, regardless of whether real performance issues exist.</div></div>
+        <div class="plan-step"><span class="plan-num">2</span><div class="plan-step-text"><b>Document Marcos's comment precisely</b>, word for word, before anything moves forward.</div></div>
+        <div class="plan-step"><span class="plan-num">3</span><div class="plan-step-text"><b>Loop in Legal before this PIP is drafted</b>, not after. A stated intent like this changes what happens next.</div></div>
+        <div class="plan-step"><span class="plan-num">4</span><div class="plan-step-text"><b>If real performance issues exist</b>, they still need a plan built in good faith, starting from a clean process, not this one.</div></div>
+      </div>
+      <div class="reflect-block">
+        <div class="reflect-label">Your turn</div>
+        <div class="reflect-prompt">Marcos said this to you directly, maybe not realizing how it sounded. How would you respond to him, in the room, without shutting the conversation down?</div>
+        <textarea class="reflect-textarea" data-key="pip-reflect-marcos" placeholder="Type your thoughts here..."></textarea>
+        <div class="reflect-saved">Saved</div>
+      </div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-header">
+        <div class="interview-avatar">T</div>
+        <div class="interview-meta"><span class="interview-name">Thiago Almeida</span><span class="interview-role">Associate</span></div>
+      </div>
+      <div class="interview-quote">"I got put on a PIP with three days' notice. No plan document, nothing in writing, just my manager saying 'get better or else.' I don't even know what 'better' means."</div>
+      <div class="verdict-label">The plan</div>
+      <div class="plan-box">
+        <span class="plan-tag">Section 2</span>
+        <div class="plan-step"><span class="plan-num">1</span><div class="plan-step-text"><b>This isn't a valid PIP under Section 2.</b> No documented goals, no defined timeline, and no prior written feedback on record.</div></div>
+        <div class="plan-step"><span class="plan-num">2</span><div class="plan-step-text"><b>Advise the manager to formalize a proper written plan now</b>, with specific, measurable goals, or withdraw the informal "PIP" entirely.</div></div>
+        <div class="plan-step"><span class="plan-num">3</span><div class="plan-step-text"><b>Thiago should be told clearly, in writing</b>, exactly what's expected, starting from today, not three days ago.</div></div>
+        <div class="plan-step"><span class="plan-num">4</span><div class="plan-step-text"><b>Report to Renata</b> that this manager may need coaching on how to run a compliant PIP, not just for this one case.</div></div>
+      </div>
+      <div class="reflect-block">
+        <div class="reflect-label">Your turn</div>
+        <div class="reflect-prompt">Thiago is understandably anxious right now. What would you actually say to him in this conversation, before the paperwork even exists yet?</div>
+        <textarea class="reflect-textarea" data-key="pip-reflect-thiago" placeholder="Type your thoughts here..."></textarea>
+        <div class="reflect-saved">Saved</div>
+      </div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-header">
+        <div class="interview-avatar">O</div>
+        <div class="interview-meta"><span class="interview-name">Otávio Bastos</span><span class="interview-role">Managing Director, Legacy Portfolio</span></div>
+      </div>
+      <div class="interview-quote">"I checked in with her once, maybe eight weeks into the ninety days. Been slammed. But the improvement just isn't there, so I want to move to termination."</div>
+      <div class="verdict-label">The plan</div>
+      <div class="plan-box">
+        <span class="plan-tag">Section 3</span>
+        <div class="plan-step"><span class="plan-num">1</span><div class="plan-step-text"><b>Flag the missing check-ins.</b> Section 3 requires documented support every two weeks, not just a judgment at the end.</div></div>
+        <div class="plan-step"><span class="plan-num">2</span><div class="plan-step-text"><b>Recommend the timeline be extended</b>, with proper check-ins instituted now, rather than proceeding straight to termination.</div></div>
+        <div class="plan-step"><span class="plan-num">3</span><div class="plan-step-text"><b>Document that the process, as run, wouldn't hold up if challenged.</b> This protects the company as much as the employee.</div></div>
+        <div class="plan-step"><span class="plan-num">4</span><div class="plan-step-text"><b>Report to Renata</b> that skipped check-ins may be a pattern worth addressing at a manager-training level, not just here.</div></div>
+      </div>
+      <div class="reflect-block">
+        <div class="reflect-label">Your turn</div>
+        <div class="reflect-prompt">Otávio isn't acting in bad faith, he's just overloaded. How would you frame this so he understands why the missing check-ins matter, without it feeling like an accusation?</div>
+        <textarea class="reflect-textarea" data-key="pip-reflect-otavio" placeholder="Type your thoughts here..."></textarea>
+        <div class="reflect-saved">Saved</div>
+      </div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-header">
+        <div class="interview-avatar">B</div>
+        <div class="interview-meta"><span class="interview-name">Beatriz Nunes</span><span class="interview-role">Analyst</span></div>
+      </div>
+      <div class="interview-quote">"This started right after I reported a comment my manager made in a meeting. Two weeks later, I'm on a PIP. Nobody's said it's connected, but I know it is."</div>
+      <div class="verdict-label">The plan</div>
+      <div class="plan-box">
+        <span class="plan-tag">Section 5</span>
+        <div class="plan-step"><span class="plan-num">1</span><div class="plan-step-text"><b>Escalate immediately to Renata and Legal.</b> The timing alone raises a retaliation concern that needs review before the PIP proceeds.</div></div>
+        <div class="plan-step"><span class="plan-num">2</span><div class="plan-step-text"><b>Don't pause or continue the PIP unilaterally.</b> That decision needs to sit above you, with a proper independent review.</div></div>
+        <div class="plan-step"><span class="plan-num">3</span><div class="plan-step-text"><b>Document Beatriz's account precisely and confidentially</b>, exactly as she described it, without editorializing.</div></div>
+        <div class="plan-step"><span class="plan-num">4</span><div class="plan-step-text"><b>This isn't yours to resolve alone.</b> Your job is accurate, fast escalation, the same principle as anywhere else in this work.</div></div>
+      </div>
+      <div class="reflect-block">
+        <div class="reflect-label">Your turn</div>
+        <div class="reflect-prompt">Beatriz came to you because she trusts you with this. How would you respond to her in the moment, before you even know what the review will find?</div>
+        <textarea class="reflect-textarea" data-key="pip-reflect-beatriz" placeholder="Type your thoughts here..."></textarea>
+        <div class="reflect-saved">Saved</div>
+      </div>
+    </div>
+  </div>
+
+    <div class="sec-label"><span class="sec-badge">04</span><span class="sec-title">Your Reality</span></div>
+    <p class="sec-sub">A PIP is judged less by what it says on the day it's signed, and more by whether the weeks that follow actually match it.</p>
+
+    <div class="debate-card">
+      <div class="debate-num">Discussion 01</div>
+      <p class="debate-q">Why might a company be just as at risk from a PIP that's technically well-written as from one that's obviously unfair?</p>
+      <div class="qblock">
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>A well-written plan on paper says nothing about how it was actually run. If the check-ins didn't happen or the goals were quietly impossible, the document's polish doesn't protect the company at all.</p></div>
+      </div>
+    </div>
+
+    <div class="debate-card">
+      <div class="debate-num">Discussion 02</div>
+      <p class="debate-q">Why does a manager's good faith need to be judged by the process, not by whether the employee ultimately succeeds?</p>
+      <div class="qblock">
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>Judging good faith by the outcome would mean every failed PIP looks the same as a rigged one. Judging it by the process, real support, honest check-ins, is the only way to actually tell the difference.</p></div>
+      </div>
+    </div>
+
+    <div class="debate-card">
+      <div class="debate-num">Discussion 03</div>
+      <p class="debate-q">Why is timing often the clearest signal that a PIP isn't genuine, even when nothing in the document itself looks wrong?</p>
+      <div class="qblock">
+        <button class="ans-btn" onclick="toggleAns(this)">Show model answer</button>
+        <div class="ans-box"><div class="ans-tag">Model answer</div><p>Content can be written carefully to look fair. Timing is harder to disguise: a plan that follows a complaint by two weeks tells a story the document itself never will.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-outer" style="padding-top:0">
+    <div class="brief-card" style="border-left-color:var(--pink-lt)">
+      <div class="story-tag" style="color:var(--pink-lt)">Continue the Coaching</div>
+      <p>You've read the fine print, escalated a red flag, and now read a paper trail for what it really is. <a href="aml-kyc-escalation.html" style="color:var(--pink-lt);font-weight:800">← Back to The First to Know</a> if you want to revisit how it all connects.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>EIC · Strategic HR · The Paper Trail</p>
+  </div>
+
+</div>
+
+<button class="glossary-fab" onclick="openGlossary()" aria-label="Open glossary">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+</button>
+<div class="glossary-overlay" id="glossaryOverlay" onclick="closeGlossary()"></div>
+<div class="glossary-drawer" id="glossaryDrawer">
+  <div class="glossary-drawer-head">
+    <span>Performance Glossary</span>
+    <button class="glossary-drawer-close" onclick="closeGlossary()" aria-label="Close">✕</button>
+  </div>
+  <div class="glossary-drawer-body">
+    <div class="glossary-group">
+      <div class="glossary-group-label">Performance Management</div>
+      <div class="glossary-row">
+        <div class="glossary-pt">PIP</div>
+        <div class="glossary-en">Performance Improvement Plan</div>
+        <div class="glossary-def">A formal, written plan giving an employee a defined period and specific goals to address a documented performance gap.</div>
+        <div class="glossary-ex">"She was placed on a 90-day PIP after two quarters of missed targets."</div>
+      </div>
+      <div class="glossary-row">
+        <div class="glossary-pt">KPI</div>
+        <div class="glossary-en">Key Performance Indicator</div>
+        <div class="glossary-def">A specific, measurable number used to track whether someone or something is meeting expectations.</div>
+        <div class="glossary-ex">"His main KPI this quarter is client retention, not new sales."</div>
+      </div>
+      <div class="glossary-row">
+        <div class="glossary-pt">OKR</div>
+        <div class="glossary-en">Objectives and Key Results</div>
+        <div class="glossary-def">A goal-setting method pairing a broad objective with a small set of measurable results that show whether it was achieved.</div>
+        <div class="glossary-ex">"Each team sets its OKRs at the start of the quarter, then reviews them at the end."</div>
+      </div>
+      <div class="glossary-row">
+        <div class="glossary-pt">HRBP</div>
+        <div class="glossary-en">HR Business Partner</div>
+        <div class="glossary-def">An HR professional assigned to work closely with a specific department or leader, rather than handling HR generally.</div>
+        <div class="glossary-ex">"Any PIP has to be reviewed by the HRBP before it's issued."</div>
+      </div>
+    </div>
+
+    <div class="glossary-group">
+      <div class="glossary-group-label">What Comes Next</div>
+      <div class="glossary-row">
+        <div class="glossary-pt">Exit interview</div>
+        <div class="glossary-en">Final departure conversation</div>
+        <div class="glossary-def">A structured conversation held when someone leaves a company, used to gather honest feedback about their experience.</div>
+        <div class="glossary-ex">"In her exit interview, she mentioned the PIP felt rushed from day one."</div>
+      </div>
+      <div class="glossary-row">
+        <div class="glossary-pt">Severance</div>
+        <div class="glossary-en">Departure payment</div>
+        <div class="glossary-def">Payment or benefits offered to an employee when their employment ends, often shaped by how and why it ended.</div>
+        <div class="glossary-ex">"The severance package included two months' pay and extended health coverage."</div>
+      </div>
+      <div class="glossary-row">
+        <div class="glossary-pt">Notice period</div>
+        <div class="glossary-en">Advance warning window</div>
+        <div class="glossary-def">The amount of time required, by law or contract, between telling someone their employment is ending and it actually ending.</div>
+        <div class="glossary-ex">"His contract requires a 30-day notice period before termination takes effect."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  function closeAllTips(){
+    document.querySelectorAll('.term-tip.show').forEach(function(t){ t.classList.remove('show'); });
+  }
+
+  document.querySelectorAll('.expr-term').forEach(function(btn){
+    var tip = btn.nextElementSibling;
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var wasOpen = tip.classList.contains('show');
+      closeAllTips();
+      if(!wasOpen) tip.classList.add('show');
+    });
+  });
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.term-wrap')){
+      closeAllTips();
+    }
+  });
+
+  window.toggleAns = function(btn){
+    var box = btn.nextElementSibling;
+    var isOpen = box.classList.contains('show');
+    box.classList.toggle('show');
+    btn.textContent = isOpen ? 'Show model answer' : 'Hide model answer';
+  };
+
+  window.pickAction = function(btn){
+    var card = btn.closest('.judgment-block');
+    card.querySelectorAll('.action-btn').forEach(function(b){ b.classList.remove('picked'); });
+    btn.classList.add('picked');
+    card.querySelectorAll('.action-fb').forEach(function(f){ f.classList.remove('show'); });
+    var fb = document.getElementById(btn.dataset.fb);
+    if(fb) fb.classList.add('show');
+  };
+
+  var PLAIN = {
+    '1': {
+      title: "1 · Eligibility &amp; Trigger Criteria",
+      plain: "You can't put someone on a PIP out of nowhere. They need to have already heard about the specific problem, clearly and in writing, at least two weeks before the plan starts. And you generally can't start a PIP right after someone complains about something, asks for leave, or reports an issue, unless you can prove the performance problem was already documented before that happened.",
+      ex: "A manager wants to start a PIP the same week an employee filed an HR complaint. Unless the performance issue was already documented before the complaint, this timing alone is a problem."
+    },
+    '2': {
+      title: "2 · Plan Requirements &amp; Documentation",
+      plain: "A real PIP is a written document, not a conversation. It has to name the specific problem, set goals that are actually achievable and fair compared to what peers in the same role are expected to do, say what support the company will provide, and give a clear deadline, usually 30, 60, or 90 days. Once it starts, you can make the goals easier, but never harder.",
+      ex: "A manager tells an employee \"just be better this quarter\" with nothing in writing. That's not a valid PIP, no matter how serious the manager is about it."
+    },
+    '3': {
+      title: "3 · Check-In Cadence &amp; Manager Obligations",
+      plain: "The manager has to actually meet with the employee, at least every two weeks, for the whole length of the plan, and write down what was discussed each time. If those check-ins don't happen, or aren't documented, the company can't use the PIP later as a reason to fire someone, even if the employee genuinely didn't improve.",
+      ex: "A manager skips check-ins for two months of a 90-day plan, then tries to terminate for lack of improvement. Without the documented check-ins, that termination isn't supported by the process."
+    },
+    '4': {
+      title: "4 · Outcomes &amp; Decision Points",
+      plain: "When the plan ends, there are only three honest outcomes: the employee met the goals and it's over, for good, they made real progress and get more time, with a documented reason why, or they didn't meet the goals despite real support, and that gets written up clearly before anyone can be let go.",
+      ex: "A manager wants to end someone's PIP early because \"it's clearly not working out,\" without documenting which of the three outcomes actually applies. That's not how the plan is supposed to close."
+    },
+    '5': {
+      title: "5 · Prohibited Uses &amp; Retaliation Protections",
+      plain: "A PIP can't be used to cover for a bad manager, or to quietly build a case against someone for reasons that have nothing to do with their actual performance. If an employee thinks a PIP is retaliation, or that the goals were set up to be impossible, they can ask HR to review it independently before it even starts.",
+      ex: "An employee suspects their PIP goals were deliberately set higher than anyone else's in the same role. They're entitled to ask HR to review the plan before it takes effect."
+    }
+  };
+
+  window.openPlain = function(id){
+    var d = PLAIN[id];
+    if(!d) return;
+    document.getElementById('plainTitle').innerHTML = d.title;
+    document.getElementById('plainText').innerHTML = d.plain;
+    document.getElementById('plainExample').innerHTML = d.ex;
+    document.getElementById('cp-overlay').classList.add('show');
+    document.getElementById('cp-panel').classList.add('show');
+  };
+
+  window.closePlain = function(){
+    document.getElementById('cp-overlay').classList.remove('show');
+    document.getElementById('cp-panel').classList.remove('show');
+  };
+
+  window.openGlossary = function(){
+    document.getElementById('glossaryOverlay').classList.add('open');
+    document.getElementById('glossaryDrawer').classList.add('open');
+  };
+
+  window.closeGlossary = function(){
+    document.getElementById('glossaryOverlay').classList.remove('open');
+    document.getElementById('glossaryDrawer').classList.remove('open');
+  };
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closePlain(); closeGlossary(); }
+  });
+
+  var briefAudio = document.getElementById('briefAudioEl');
+  var briefPlayBtn = document.getElementById('briefPlayBtn');
+  var briefProgress = document.getElementById('briefProgress');
+  var briefTrack = document.getElementById('briefTrack');
+  var briefCurrent = document.getElementById('briefCurrent');
+  var briefDuration = document.getElementById('briefDuration');
+
+  function formatTime(sec){
+    if(!isFinite(sec)) return '0:00';
+    var m = Math.floor(sec/60);
+    var s = Math.floor(sec%60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  if(briefAudio){
+    briefAudio.addEventListener('loadedmetadata', function(){
+      briefDuration.textContent = formatTime(briefAudio.duration);
+    });
+    briefAudio.addEventListener('timeupdate', function(){
+      var pct = (briefAudio.currentTime / briefAudio.duration) * 100 || 0;
+      briefProgress.style.width = pct + '%';
+      briefCurrent.textContent = formatTime(briefAudio.currentTime);
+    });
+    briefAudio.addEventListener('ended', function(){
+      briefPlayBtn.classList.remove('playing');
+    });
+
+    window.toggleBriefAudio = function(){
+      if(briefAudio.paused){
+        briefAudio.play();
+        briefPlayBtn.classList.add('playing');
+      } else {
+        briefAudio.pause();
+        briefPlayBtn.classList.remove('playing');
+      }
+    };
+
+    window.seekBriefAudio = function(e){
+      var rect = briefTrack.getBoundingClientRect();
+      var pct = (e.clientX - rect.left) / rect.width;
+      briefAudio.currentTime = pct * briefAudio.duration;
+    };
+  }
+
+  document.querySelectorAll('.reflect-textarea').forEach(function(ta){
+    var key = ta.dataset.key;
+    var saved = ta.nextElementSibling;
+    try {
+      var stored = localStorage.getItem(key);
+      if(stored) ta.value = stored;
+    } catch(e){}
+    var timer;
+    ta.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        try {
+          localStorage.setItem(key, ta.value);
+          saved.classList.add('show');
+          setTimeout(function(){ saved.classList.remove('show'); }, 1500);
+        } catch(e){}
+      }, 500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
