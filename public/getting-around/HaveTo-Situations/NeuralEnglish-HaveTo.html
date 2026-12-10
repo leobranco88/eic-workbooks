@@ -1300,6 +1300,20 @@ h1 .h1-ans { color: var(--orange); }
 }
 
 .wk-rv{margin:10px 0 2px}.wk-hw{margin:12px 0 4px;border-top:1.5px solid #0a0a0a}.wk-hw[hidden]{display:none}.hw-r{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:14px 0 12px;border-bottom:1px solid #d9d9d6}.hw-k{width:24px;height:24px;background:#0a0a0a;color:#fff;font:800 15px/24px Inter,sans-serif;text-align:center;margin-top:6px}.hw-s{font:700 clamp(26px,1.2vw + 20px,36px)/1.15 Caveat,cursive;color:#1c3c8c}.hw-s mark{background:linear-gradient(transparent 12%,#F2FF3D 12%,#F2FF3D 88%,transparent 88%);mix-blend-mode:multiply;color:inherit;padding:0 .12em}.hw-pt{font-size:14px;color:#6a6a66;margin-top:3px}
+
+.qa-blk{margin:14px 0 18px;border-top:1.5px solid #0a0a0a;padding-top:10px}
+.qa-h{font:800 clamp(18px,.5vw + 15px,24px)/1.2 Inter,sans-serif;letter-spacing:-.01em}
+.qa-h span{font-weight:500;font-size:.62em;color:#6a6a66;letter-spacing:0;margin-left:8px}
+.qa-i{font-size:14px;color:#555;margin:2px 0 8px}
+.qa-r{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid #e2e2de}
+.qa-n{font:800 13px/1 Inter,sans-serif;background:#0a0a0a;color:#fff;width:22px;height:22px;line-height:22px;text-align:center;margin-top:2px}
+.qa-q{font-weight:700;font-size:clamp(15px,.4vw + 13px,19px);line-height:1.3}
+.qa-pt{font-size:13px;color:#7a7a76;margin-top:1px}
+.qa-a{font:700 clamp(22px,.8vw + 17px,29px)/1.15 Caveat,cursive;color:#1c3c8c;margin-top:3px}
+.qa-a mark{background:linear-gradient(transparent 12%,#F2FF3D 12%,#F2FF3D 88%,transparent 88%);mix-blend-mode:multiply;color:inherit;padding:0 .12em}
+.qa-a small{display:block;font:500 13px Inter,sans-serif;color:#6a6a66;margin-top:1px}
+.qa-b{font:600 13px Inter,sans-serif;background:none;border:0;border-bottom:1px dashed #0a0a0a;cursor:pointer;padding:2px 0;color:#0a0a0a;white-space:nowrap}
+.qa-all{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1666,6 +1680,62 @@ var $ = function(id){ return document.getElementById(id); };
   });
 })();
 
+</script>
+
+<script>
+(function(){
+  var QA = {
+    "Ana": [["Does Ana have to arrive at 8:00?","A Ana tem que chegar às 8:00?",1,"Yes, she does."],
+            ["Does she have to cook the food?","Ela tem que cozinhar?",0,"No, she doesn’t.","The kitchen team cooks."],
+            ["Does she have to wear an apron?","Ela tem que usar avental?",1,"Yes, she does."],
+            ["Does she have to work on Sunday?","Ela tem que trabalhar no domingo?",0,"No, she doesn’t.","The café is closed."],
+            ["Does she have to pay for the apron?","Ela tem que pagar o avental?",0,"No, she doesn’t.","The café gives it to her."],
+            ["Does she have to clean the tables?","Ela tem que limpar as mesas?",1,"Yes, she does."]],
+    "Lena": [["Does Lena have to make her bed?","A Lena tem que arrumar a cama?",1,"Yes, she does."],
+             ["Does she have to cook dinner?","Ela tem que cozinhar o jantar?",0,"No, she doesn’t.","The host mom cooks dinner."],
+             ["Does she have to wash the car?","Ela tem que lavar o carro?",0,"No, she doesn’t.","The host dad washes it."],
+             ["Does she have to take the bus to school?","Ela tem que pegar o ônibus para a escola?",1,"Yes, she does."],
+             ["Does the host dad have to drive her to school?","O host dad tem que levá-la à escola?",0,"No, he doesn’t.","He does not drive students."],
+             ["Does she have to be home by ten on school nights?","Ela tem que estar em casa às dez nos dias de aula?",1,"Yes, she does."]],
+    "Paulo": [["Do Paulo and his brother have to show their passports?","O Paulo e o irmão têm que mostrar os passaportes?",1,"Yes, they do."],
+              ["Do they have to pay for the small bag?","Eles têm que pagar pela mala pequena?",0,"No, they don’t.","It is free."],
+              ["Do they have to print the ticket?","Eles têm que imprimir o bilhete?",0,"No, they don’t.","The ticket is on the phone."],
+              ["Do they have to check in online?","Eles têm que fazer check-in online?",1,"Yes, they do."],
+              ["Does the brother have to travel with an adult?","O irmão tem que viajar com um adulto?",1,"Yes, he does."],
+              ["Do they have to arrive at the airport at 6:40?","Eles têm que chegar ao aeroporto às 6:40?",0,"No, they don’t.","They have to arrive at 4:30."]],
+    "You": [["Do you have to take your brother to school?","Você tem que levar seu irmão à escola?",1,"Yes, I do."],
+            ["Do you have to cook dinner this week?","Você tem que cozinhar o jantar esta semana?",0,"No, I don’t.","Dad cooks."],
+            ["Do you have to wash the dishes on Tuesday?","Você tem que lavar a louça na terça?",1,"Yes, I do."],
+            ["Does your dad have to cook?","O seu pai tem que cozinhar?",1,"Yes, he does."],
+            ["Do you have to buy bread on Monday?","Você tem que comprar pão na segunda?",0,"No, I don’t.","It is Wednesday."],
+            ["Do you have to buy bread on Wednesday?","Você tem que comprar pão na quarta?",1,"Yes, I do."]]
+  };
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function hl(a){ return esc(a).replace(/(she doesn’t|he doesn’t|they don’t|I don’t|she does|he does|they do|I do)/, '<mark>$1</mark>'); }
+  Array.prototype.forEach.call(document.querySelectorAll('#cards .sc'), function(sc){
+    var who = (sc.querySelector('.sc-who') || {}).textContent || '';
+    var qs = QA[who.trim()]; var host = sc.querySelector('.sc-work'); if (!qs || !host) return;
+    var h = '<div class="qa-blk"><div class="qa-h">Ask and answer <span>· pergunte e responda</span></div><div class="qa-i">Short answers. Yes, … does. / No, … doesn’t. <span style="color:#7a7a76">Respostas curtas.</span></div>';
+    qs.forEach(function(q, k){
+      h += '<div class="qa-r"><span class="qa-n">' + (k + 1) + '</span><div><div class="qa-q">' + esc(q[0]) + '</div><div class="qa-pt">' + esc(q[1]) + '</div><div class="qa-a" hidden>' + hl(q[3]) + (q[4] ? '<small>' + esc(q[4]) + '</small>' : '') + '</div></div><button type="button" class="qa-b">Show</button></div>';
+    });
+    h += '<button type="button" class="qa-b qa-all">Show all answers</button></div>';
+    var note = host.querySelector('.dc-note'); var box = document.createElement('div'); box.innerHTML = h;
+    host.insertBefore(box.firstChild, note ? note.nextSibling : host.firstChild);
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.qa-b'); if (!b) return;
+    var blk = b.closest('.qa-blk');
+    if (b.classList.contains('qa-all')) {
+      var show = b.textContent.indexOf('Show') === 0;
+      Array.prototype.forEach.call(blk.querySelectorAll('.qa-a'), function(a){ a.hidden = !show; });
+      Array.prototype.forEach.call(blk.querySelectorAll('.qa-r .qa-b'), function(x){ x.textContent = show ? 'Hide' : 'Show'; });
+      b.textContent = show ? 'Hide all answers' : 'Show all answers';
+    } else {
+      var a = b.closest('.qa-r').querySelector('.qa-a'); a.hidden = !a.hidden; b.textContent = a.hidden ? 'Show' : 'Hide';
+    }
+  });
+})();
 </script>
 </body>
 </html>
